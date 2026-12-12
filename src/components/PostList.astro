@@ -1,0 +1,53 @@
+---
+import FormattedDate from './FormattedDate.astro';
+import { readingMinutes, type Post } from '../lib/posts';
+
+interface Props {
+  posts: Post[];
+}
+
+const { posts } = Astro.props;
+---
+
+{posts.length === 0 ? (
+  <p class="muted">No posts yet.</p>
+) : (
+  <ul class="post-list">
+    {posts.map((post) => (
+      <li>
+        <a class="post-list__title" href={`/blog/${post.id}/`}>
+          {post.data.title}
+        </a>
+        <p class="post-list__meta muted">
+          <FormattedDate date={post.data.pubDate} /> · {readingMinutes(post.body)} min read
+          {post.data.draft && ' · draft'}
+        </p>
+        <p class="post-list__desc">{post.data.description}</p>
+      </li>
+    ))}
+  </ul>
+)}
+
+<style>
+  .post-list {
+    display: grid;
+    gap: var(--space-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .post-list__title {
+    font-size: var(--text-lg);
+    font-weight: 600;
+  }
+
+  .post-list__meta,
+  .post-list__desc {
+    margin: 0;
+  }
+
+  .post-list__meta {
+    font-size: var(--text-sm);
+  }
+</style>

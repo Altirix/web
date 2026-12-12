@@ -1,0 +1,31 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { getTags } from '../../../lib/posts';
+
+const tags = await getTags();
+---
+
+<Base title="Tags" description="Blog posts by tag." noSearch>
+  <h1>Tags</h1>
+  {tags.length === 0 ? (
+    <p class="muted">No tags yet.</p>
+  ) : (
+    <ul class="tag-index">
+      {tags.map(({ tag, posts }) => (
+        <li>
+          <a href={`/blog/tags/${tag}/`}>#{tag}</a> <span class="muted">({posts.length})</span>
+        </li>
+      ))}
+    </ul>
+  )}
+</Base>
+
+<style>
+  .tag-index {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    padding: 0;
+    list-style: none;
+  }
+</style>

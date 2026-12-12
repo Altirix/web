@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import ProjectGrid from '../components/ProjectGrid.astro';
+import { getPosts, getProjects } from '../lib/posts';
+import { site } from '../config/site';
+
+const featured = (await getProjects())
+  .filter((p) => p.data.featured)
+  .slice(0, site.home.featuredProjects);
+const latest = (await getPosts()).slice(0, site.home.latestPosts);
+---
+
+<Base wide noSearch>
+  <section class="intro">
+    <h1>{site.name}</h1>
+    <p class="intro__text">{site.intro}</p>
+  </section>
+
+  <section aria-labelledby="featured-title">
+    <div class="section-head">
+      <h2 id="featured-title">Projects</h2>
+      <a href="/projects/">All projects</a>
+    </div>
+    <ProjectGrid projects={featured} />
+  </section>
+
+  <section aria-labelledby="latest-title" class="latest">
+    <div class="section-head">
+      <h2 id="latest-title">Latest posts</h2>
+      <a href="/blog/">All posts</a>
+    </div>
+    <PostList posts={latest} />
+  </section>
+</Base>
+
+<style>
+  .intro {
+    max-width: var(--width-content);
+  }
+
+  .intro__text {
+    color: var(--color-text-muted);
+    font-size: var(--text-lg);
+  }
+
+  .latest {
+    max-width: var(--width-content);
+  }
+</style>

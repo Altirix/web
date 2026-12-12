@@ -1,0 +1,68 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import TagList from '../../components/TagList.astro';
+import { getProjects, type Project } from '../../lib/posts';
+
+export const getStaticPaths = (async () => {
+  return (await getProjects()).map((project) => ({
+    params: { id: project.id },
+    props: { project },
+  }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const { title, summary, cover, coverAlt, coverWidth, coverHeight, tags, repo, demo } = project.data;
+const { Content } = await render(project);
+---
+
+<Base title={title} description={summary}>
+  <article class="prose">
+    <header class="project-head">
+      <p class="muted">
+        <a href="/projects/">Projects</a>
+      </p>
+      <h1>{title}</h1>
+      <p class="project-head__summary">{summary}</p>
+      <TagList tags={tags} />
+      {(demo || repo) && (
+        <p class="project-head__links">
+          {demo && <a href={demo}>Try it</a>}
+          {repo && <a href={repo}>Source code</a>}
+        </p>
+      )}
+    </header>
+    <img class="project-cover" src={cover} alt={coverAlt} width={coverWidth} height={coverHeight} />
+    <Content />
+  </article>
+</Base>
+
+<style>
+  .project-head {
+    margin-bottom: var(--space-6);
+  }
+
+  .project-head__summary {
+    color: var(--color-text-muted);
+    font-size: var(--text-lg);
+  }
+
+  .project-head__links {
+    display: flex;
+    gap: var(--space-4);
+    margin: var(--space-4) 0 0;
+  }
+
+  .project-cover {
+    display: block;
+    max-height: 32rem;
+    width: auto;
+    margin: 0 auto var(--space-6);
+    border: 1px solid var(--color-border);
+  }
+</style>

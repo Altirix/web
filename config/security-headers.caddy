@@ -1,0 +1,15 @@
+# Security headers for every response. Imported by config/Caddyfile.
+# The CSP allows only same-origin files and has no 'unsafe-inline' or 'unsafe-eval':
+# astro.config.ts keeps every script and stylesheet a file, and code blocks use Prism classes,
+# not style attributes. 'wasm-unsafe-eval' lets Pagefind (the search page) compile its
+# WebAssembly. It does not allow eval() or new Function(). connect-src 'self' covers the
+# search index fetches.
+header {
+	Content-Security-Policy "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+	Referrer-Policy "strict-origin-when-cross-origin"
+	X-Content-Type-Options "nosniff"
+	Strict-Transport-Security "max-age=31536000; includeSubDomains"
+	Permissions-Policy "accelerometer=(), ambient-light-sensor=(), autoplay=(), bluetooth=(), browsing-topics=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), hid=(), magnetometer=(), microphone=(), midi=(), payment=(), serial=(), usb=(), xr-spatial-tracking=()"
+	Cross-Origin-Opener-Policy "same-origin"
+	-Server
+}

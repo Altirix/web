@@ -1,0 +1,42 @@
+---
+interface Props {
+  tags: string[];
+  /** Link each tag to its blog tag page. Project tags have no pages. */
+  link?: boolean;
+}
+
+const { tags, link = false } = Astro.props;
+---
+
+{tags.length > 0 && (
+  <ul class="tags">
+    {tags.map((tag) => (
+      <li>{link ? <a href={`/blog/tags/${tag}/`}>#{tag}</a> : <span>#{tag}</span>}</li>
+    ))}
+  </ul>
+)}
+
+<style>
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-sm);
+  }
+
+  .tags :is(a, span) {
+    display: inline-block;
+    padding: 0 var(--space-2);
+    border-radius: var(--radius-sm);
+    background: var(--color-tag-bg);
+    color: var(--color-text-muted);
+    text-decoration: none;
+  }
+
+  .tags a:hover {
+    color: var(--color-accent);
+  }
+</style>

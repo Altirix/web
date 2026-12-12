@@ -1,0 +1,85 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+import { site } from '../config/site';
+
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => path === href || path.startsWith(href);
+---
+
+<header class="site-header">
+  <div class="container container--wide site-header__inner">
+    <a class="site-header__name" href="/">
+      {site.name}
+    </a>
+    <nav aria-label="Main">
+      <ul class="site-header__nav">
+        {site.nav.map((item) => (
+          <li>
+            <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))}
+        <li>
+          <a href="/search/" aria-current={isCurrent('/search/') ? 'page' : undefined}>
+            Search
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <ThemeToggle />
+  </div>
+</header>
+
+<style>
+  .site-header {
+    margin-bottom: var(--space-7);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .site-header__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-5);
+    min-height: 4rem;
+    padding-block: var(--space-3);
+  }
+
+  .site-header__name {
+    margin-right: auto;
+    color: var(--color-text);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .site-header__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Narrow screens: name and toggle on the first row, the links on a row of their own. */
+  @media (max-width: 40rem) {
+    .site-header__inner > nav {
+      order: 3;
+      width: 100%;
+    }
+  }
+
+  .site-header__nav a {
+    color: var(--color-text-muted);
+    text-decoration: none;
+  }
+
+  .site-header__nav a:hover,
+  .site-header__nav a[aria-current='page'] {
+    color: var(--color-text);
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: 2px;
+  }
+</style>

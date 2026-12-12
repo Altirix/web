@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectGrid from '../../components/ProjectGrid.astro';
+import { getProjects } from '../../lib/posts';
+
+const projects = await getProjects();
+---
+
+<Base title="Projects" description="Things I have built." wide noSearch>
+  <h1>Projects</h1>
+  <ProjectGrid projects={projects} />
+</Base>

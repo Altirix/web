@@ -1,0 +1,32 @@
+---
+// Layout for Markdown pages in src/pages (About). Frontmatter: title, description, contact.
+import Base from './Base.astro';
+import { site } from '../config/site';
+
+interface Props {
+  frontmatter: { title: string; description?: string; contact?: boolean };
+}
+
+const { title, description, contact = false } = Astro.props.frontmatter;
+---
+
+<Base title={title} description={description}>
+  <article class="prose">
+    <h1>{title}</h1>
+    <slot />
+    {contact && (
+      <section aria-labelledby="contact-title">
+        <h2 id="contact-title">Contact</h2>
+        <ul>
+          {site.links.map((link) => (
+            <li>
+              <a href={link.href} rel="me">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </article>
+</Base>

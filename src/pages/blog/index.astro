@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { getPosts } from '../../lib/posts';
+
+const posts = await getPosts();
+---
+
+<Base title="Blog" description="Writing about what I build." noSearch>
+  <div class="section-head blog-head">
+    <h1>Blog</h1>
+    <a href="/blog/tags/">Tags</a>
+  </div>
+  <PostList posts={posts} />
+</Base>
+
+<style>
+  .blog-head {
+    margin-top: 0;
+  }
+
+  .blog-head h1 {
+    margin: 0;
+  }
+</style>

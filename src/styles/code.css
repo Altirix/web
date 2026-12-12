@@ -1,0 +1,30 @@
+/* Prism token colours for code blocks in Markdown. Tokens only (tokens.css). */
+pre[class*='language-'] {
+  background: var(--color-code-bg);
+  color: var(--color-text);
+}
+
+.token:is(.comment, .prolog, .doctype, .cdata) {
+  color: var(--color-code-comment);
+  font-style: italic;
+}
+
+.token:is(.keyword, .atrule, .important, .selector, .tag, .boolean) {
+  color: var(--color-code-keyword);
+}
+
+.token:is(.string, .char, .attr-value, .regex, .url) {
+  color: var(--color-code-string);
+}
+
+.token:is(.number, .constant, .symbol, .builtin) {
+  color: var(--color-code-number);
+}
+
+.token:is(.function, .class-name, .attr-name, .property, .key) {
+  color: var(--color-code-function);
+}
+
+.token:is(.punctuation, .operator) {
+  color: var(--color-text-muted);
+}
