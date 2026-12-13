@@ -8,7 +8,8 @@ its palette with the Balance redesign: a floating pill header, numbered lists, a
 heatmap. Fonts are Maple Mono (headings, labels, numbers) and Inter (reading text), both OFL-1.1
 and self-hosted. `tools/fonts.py` builds Maple Mono from the pinned upstream release in
 `config/fonts.json`, freezing in the glyph variants listed there: a plain `@` and `&`, and an
-italic `l` without the looped tail. Emphasis is the accent colour, and italic in headings. Inter
+italic `l` without the looped tail. Ligatures are off, except in code in blog posts, which uses a
+second build that keeps them. Emphasis is the accent colour, and italic in headings. Inter
 comes from its `@fontsource` package. Tokens are in `src/styles/tokens.css`.
 
 ## Run it

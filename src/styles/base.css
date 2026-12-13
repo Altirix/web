@@ -92,6 +92,13 @@ pre {
   font-size: 0.9em;
 }
 
+/* Blog posts set code with ligatures, including the ligature sets in config/fonts.json, which
+   have to be switched on here. Everywhere else code shows exactly as typed. */
+.article__body :is(code, pre) {
+  font-family: var(--font-code);
+  font-feature-settings: 'ss09', 'ss10', 'ss11';
+}
+
 :not(pre) > code {
   padding: 0.1em 0.35em;
   border-radius: var(--radius-sm);

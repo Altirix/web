@@ -4,10 +4,12 @@ Run from the repo root after changing the config: python3 tools/fonts.py
 Needs Python with fonttools, brotli and opentype-feature-freezer:
   pip install fonttools brotli opentype-feature-freezer
 
-Steps: download the pinned release and check its hash, freeze the chosen OpenType features into
-the glyph map (so they apply everywhere, link-preview images included), then subset to the
-listed characters. Ligatures (calt, liga) are not kept, so code and numbers show as typed.
-Writes woff2 for the pages and woff for the link-preview images (satori cannot read woff2).
+Steps: download the pinned release and check its hash, freeze the chosen glyph variants into the
+glyph map (so they apply everywhere, link-preview images included), then subset each build to
+the listed characters. A build without ligatures drops calt and liga, so amounts and code show
+as typed. A build with ligatures keeps them and the ligature sets, which are contextual and
+cannot be frozen, so CSS switches them on. Writes woff2 for the pages, and woff where a build
+lists it, for the link-preview images (satori cannot read woff2).
 """
 
 import hashlib
@@ -33,27 +35,39 @@ archive = zipfile.ZipFile(io.BytesIO(data))
 out.mkdir(parents=True, exist_ok=True)
 (out / 'OFL-MapleMono.txt').write_bytes(archive.read(config['licence']))
 
-with tempfile.TemporaryDirectory() as work:
-    work = Path(work)
-    for key, name in config['files'].items():
-        font = TTFont(io.BytesIO(archive.read(name)))
-        font.flavor = None
-        plain, frozen = work / f'{key}.ttf', work / f'{key}-frozen.ttf'
+
+def frozen(name: str, work: Path) -> Path:
+    """The release file with the glyph variants frozen in, as a TTF."""
+    font = TTFont(io.BytesIO(archive.read(name)))
+    font.flavor = None
+    plain, result = work / f'{name}.ttf', work / f'{name}-frozen.ttf'
+    if not result.exists():
         font.save(plain)
         subprocess.run(
-            ['pyftfeatfreeze', '-f', ','.join(config['freeze']), str(plain), str(frozen)],
+            ['pyftfeatfreeze', '-f', ','.join(config['freeze']), str(plain), str(result)],
             check=True,
             capture_output=True,
         )
-        for flavor in ('woff2', 'woff'):
-            subprocess.run(
-                [
-                    'pyftsubset', str(frozen),
-                    f'--unicodes={config["unicodes"]}',
-                    f'--layout-features={config["layoutFeatures"]}',
-                    f'--flavor={flavor}',
-                    f'--output-file={out / f"maple-mono-{key}.{flavor}"}',
-                ],
-                check=True,
-            )
-        print(f'maple-mono-{key}')
+    return result
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    work = Path(tmp)
+    for build in config['builds']:
+        features = config['layoutFeatures']
+        if build['ligatures']:
+            features = ','.join([features, 'calt', 'liga', *config['ligatureSets']])
+        for key, name in build['files'].items():
+            flavors = ['woff2'] + (['woff'] if key in build['woff'] else [])
+            for flavor in flavors:
+                subprocess.run(
+                    [
+                        'pyftsubset', str(frozen(name, work)),
+                        f'--unicodes={config["unicodes"]}',
+                        f'--layout-features={features}',
+                        f'--flavor={flavor}',
+                        f'--output-file={out / f"{build["name"]}-{key}.{flavor}"}',
+                    ],
+                    check=True,
+                )
+            print(f'{build["name"]}-{key}: {", ".join(flavors)}')
