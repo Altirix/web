@@ -3,6 +3,12 @@
 A personal site: projects and a blog. Built with [Astro](https://astro.build) as static files,
 with [Pagefind](https://pagefind.app) for search. No third-party scripts, fonts or analytics.
 
+The design follows [astro-navfolio](https://github.com/dodolalorc/astro-navfolio) (MIT) and shares
+its palette with the Balance redesign: a floating pill header, numbered lists, and a writing
+heatmap. Fonts are Maple Mono (headings, labels, numbers) and Inter (reading text), both OFL-1.1
+and self-hosted from the `@fontsource` packages. Only upright weights ship: Maple Mono's italic
+uses cursive letterforms, so emphasis uses colour instead. Tokens are in `src/styles/tokens.css`.
+
 ## Run it
 
 ```bash

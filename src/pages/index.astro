@@ -1,50 +1,345 @@
 ---
 import Base from '../layouts/Base.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import Heatmap from '../components/Heatmap.astro';
+import Icon from '../components/Icon.astro';
 import PostList from '../components/PostList.astro';
-import ProjectGrid from '../components/ProjectGrid.astro';
-import { getPosts, getProjects } from '../lib/posts';
+import ProjectList from '../components/ProjectList.astro';
+import { getPosts, getProjects, getTags } from '../lib/posts';
 import { site } from '../config/site';
 
-const featured = (await getProjects())
-  .filter((p) => p.data.featured)
-  .slice(0, site.home.featuredProjects);
-const latest = (await getPosts()).slice(0, site.home.latestPosts);
+const posts = await getPosts();
+const projects = await getProjects();
+const tags = await getTags();
+const featured = projects.filter((p) => p.data.featured).slice(0, site.home.featuredProjects);
+const latest = posts.slice(0, site.home.latestPosts);
+const newest = posts[0];
+
+const stats = [
+  { value: posts.length, label: posts.length === 1 ? 'post' : 'posts' },
+  { value: projects.length, label: projects.length === 1 ? 'project' : 'projects' },
+  { value: tags.length, label: tags.length === 1 ? 'tag' : 'tags' },
+];
+
+const places = [
+  { href: '/projects/', icon: 'compass', title: 'Projects', note: 'Things I have built and run' },
+  { href: '/blog/', icon: 'pen', title: 'Blog', note: 'Notes, write-ups and long posts' },
+  { href: '/about/', icon: 'user', title: 'About', note: 'Who I am and how to reach me' },
+] as const;
 ---
 
 <Base wide noSearch>
-  <section class="intro">
-    <h1>{site.name}</h1>
-    <p class="intro__text">{site.intro}</p>
-  </section>
+  <div class="home">
+    <div class="home__main">
+      <section class="hero" aria-labelledby="hero-title">
+        <h1 id="hero-title" class="hero__title">
+          <span class="hero__hi">Hi,</span> I'm <em>{site.profile.greetingName}</em>
+        </h1>
+        <p class="hero__tagline">{site.profile.tagline}</p>
+        <p class="hero__intro">{site.intro}</p>
+      </section>
 
-  <section aria-labelledby="featured-title">
-    <div class="section-head">
-      <h2 id="featured-title">Projects</h2>
-      <a href="/projects/">All projects</a>
-    </div>
-    <ProjectGrid projects={featured} />
-  </section>
+      <section aria-labelledby="recent-title">
+        <div class="section-head">
+          <h2 id="recent-title">
+            <Icon name="calendar" /> Recently
+          </h2>
+          <a href="/blog/">All posts</a>
+        </div>
+        <PostList posts={latest} variant="compact" />
+      </section>
 
-  <section aria-labelledby="latest-title" class="latest">
-    <div class="section-head">
-      <h2 id="latest-title">Latest posts</h2>
-      <a href="/blog/">All posts</a>
+      <section aria-labelledby="projects-title">
+        <div class="section-head">
+          <h2 id="projects-title">
+            <Icon name="code" /> Projects
+          </h2>
+          <a href="/projects/">All projects</a>
+        </div>
+        <ProjectList projects={featured} />
+      </section>
     </div>
-    <PostList posts={latest} />
-  </section>
+
+    <aside class="home__side" aria-label="About this site">
+      <section class="profile">
+        <span class="profile__avatar" aria-hidden="true">
+          {site.profile.greetingName.charAt(0)}
+        </span>
+        <p class="profile__name">{site.name}</p>
+        <p class="profile__handle">{site.profile.handle}</p>
+        <p class="profile__role">
+          <Icon name="sparkle" />
+          {site.profile.role}
+        </p>
+      </section>
+
+      <dl class="stats">
+        {stats.map((s) => (
+          <div>
+            <dt>{s.label}</dt>
+            <dd>{s.value}</dd>
+          </div>
+        ))}
+      </dl>
+
+      {newest && (
+        <a class="block-link card latest" href={`/blog/${newest.id}/`}>
+          <span class="eyebrow latest__label">Latest</span>
+          <span class="latest__row">
+            <span class="block-link__title latest__title">{newest.data.title}</span>
+            <span class="latest__date">
+              <FormattedDate date={newest.data.pubDate} />
+            </span>
+            <Icon name="arrow" size={16} />
+          </span>
+        </a>
+      )}
+
+      <Heatmap posts={posts} weeks={site.home.heatmapWeeks} />
+
+      <nav aria-label="Sections">
+        <ul class="places">
+          {places.map((p) => (
+            <li>
+              <a class="block-link place" href={p.href}>
+                <span class="place__icon">
+                  <Icon name={p.icon} size={22} />
+                </span>
+                <span class="place__text">
+                  <span class="block-link__title place__title">{p.title}</span>
+                  <span class="place__note">{p.note}</span>
+                </span>
+                <Icon name="arrow" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </aside>
+  </div>
 </Base>
 
 <style>
-  .intro {
-    max-width: var(--width-content);
+  .home {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-8);
+    align-items: flex-start;
   }
 
-  .intro__text {
+  .home__main {
+    flex: 999 1 34rem;
+    min-width: 0;
+  }
+
+  .home__side {
+    display: grid;
+    flex: 1 1 19rem;
+    gap: var(--space-6);
+    min-width: 0;
+  }
+
+  .home__side > :global(*) {
+    min-width: 0;
+  }
+
+  .hero__title {
+    margin: 0;
+    font-size: var(--text-display);
+    font-weight: 400;
+    line-height: 1.1;
+  }
+
+  .hero__hi {
+    color: var(--color-accent-text);
+  }
+
+  .hero__tagline {
+    margin: var(--space-4) 0 0;
     color: var(--color-text-muted);
+    font-family: var(--font-mono);
+  }
+
+  .hero__intro {
+    max-width: var(--width-content);
+    margin: var(--space-5) 0 0;
     font-size: var(--text-lg);
   }
 
+  .section-head h2 {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .section-head h2 :global(svg) {
+    color: var(--color-accent-text);
+  }
+
+  .profile {
+    display: grid;
+    justify-items: end;
+    text-align: right;
+  }
+
+  .profile__avatar {
+    display: grid;
+    place-items: center;
+    width: 6rem;
+    height: 6rem;
+    margin-bottom: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    background: var(--color-accent-soft);
+    color: var(--color-accent-text);
+    font-family: var(--font-mono);
+    font-size: 2.5rem;
+  }
+
+  .profile p {
+    margin: 0;
+  }
+
+  .profile__name {
+    font-family: var(--font-mono);
+    font-size: var(--text-2xl);
+    line-height: var(--leading-tight);
+  }
+
+  .profile__handle {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+  }
+
+  .profile .profile__role {
+    margin-top: var(--space-3);
+    text-wrap: balance;
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+  }
+
+  .profile__role :global(svg) {
+    margin-right: var(--space-2);
+    color: var(--color-accent-text);
+    vertical-align: -3px;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-3);
+    margin: 0;
+  }
+
+  .stats div {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  .stats dt {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+  }
+
+  .stats dd {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--text-xl);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
   .latest {
-    max-width: var(--width-content);
+    padding: var(--space-4);
+    background: var(--color-accent-soft);
+  }
+
+  .latest__label {
+    display: block;
+    margin-bottom: var(--space-2);
+    font-size: var(--text-xs);
+  }
+
+  .latest__row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .latest__title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    font-family: var(--font-mono);
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .latest__date {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    white-space: nowrap;
+  }
+
+  .places {
+    display: grid;
+    gap: var(--space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .place {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-3);
+    margin-inline: calc(-1 * var(--space-3));
+    border-radius: var(--radius-card);
+  }
+
+  .place:hover {
+    background: var(--color-accent-tint);
+  }
+
+  .place__icon {
+    color: var(--color-accent-text);
+  }
+
+  .place__text {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .place__title {
+    font-family: var(--font-mono);
+    font-size: var(--text-lg);
+    font-weight: 500;
+  }
+
+  .place__note {
+    overflow: hidden;
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .place > :global(svg) {
+    flex: none;
+    color: var(--color-text-muted);
+  }
+
+  /* One column: the profile sits on the left with the rest. */
+  @media (max-width: 58rem) {
+    .profile {
+      justify-items: start;
+      text-align: left;
+    }
   }
 </style>

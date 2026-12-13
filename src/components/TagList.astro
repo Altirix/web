@@ -28,15 +28,12 @@ const { tags, link = false } = Astro.props;
   }
 
   .tags :is(a, span) {
-    display: inline-block;
-    padding: 0 var(--space-2);
-    border-radius: var(--radius-sm);
-    background: var(--color-tag-bg);
-    color: var(--color-text-muted);
+    color: var(--color-accent-text);
+    font-family: var(--font-mono);
     text-decoration: none;
   }
 
   .tags a:hover {
-    color: var(--color-accent);
+    text-decoration: underline;
   }
 </style>

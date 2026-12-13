@@ -3,7 +3,12 @@ import Base from '../layouts/Base.astro';
 ---
 
 <Base title="Search" description="Search posts and projects." noSearch>
-  <h1>Search</h1>
+  <header class="page-head search-head">
+    <div>
+      <p class="eyebrow">Find anything</p>
+      <h1>Search</h1>
+    </div>
+  </header>
   <form class="search" role="search" data-search>
     <label for="search-input" class="visually-hidden">
       Search posts and projects
@@ -30,12 +35,18 @@ import Base from '../layouts/Base.astro';
 </script>
 
 <style>
+  .search-head {
+    margin-bottom: var(--space-6);
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
   .search__input {
     width: 100%;
-    min-height: var(--size-touch);
-    padding: 0 var(--space-3);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
+    min-height: 52px;
+    padding: 0 var(--space-5);
+    border: 1px solid var(--color-border-strong);
+    border-radius: 26px;
     background: var(--color-surface);
     color: var(--color-text);
     font: inherit;
@@ -54,14 +65,14 @@ import Base from '../layouts/Base.astro';
   }
 
   .search__results :global(mark) {
-    background: var(--color-tag-bg);
+    background: var(--color-accent-tint);
     color: inherit;
     font-weight: 600;
   }
 
   .search__results :global(.search__title) {
+    font-family: var(--font-mono);
     font-size: var(--text-lg);
-    font-weight: 600;
   }
 
   .search__results :global(.search__excerpt) {

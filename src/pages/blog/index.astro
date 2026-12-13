@@ -1,25 +1,24 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PostList from '../../components/PostList.astro';
-import { getPosts } from '../../lib/posts';
+import { getPosts, getTags } from '../../lib/posts';
 
 const posts = await getPosts();
+const tags = await getTags();
 ---
 
-<Base title="Blog" description="Writing about what I build." noSearch>
-  <div class="section-head blog-head">
-    <h1>Blog</h1>
-    <a href="/blog/tags/">Tags</a>
-  </div>
+<Base title="Blog" description="Writing about what I build." noSearch wide>
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">Notebook</p>
+      <h1>Blog</h1>
+    </div>
+    <p class="page-head__note">
+      {posts.length} {posts.length === 1 ? 'post' : 'posts'} ·{' '}
+      <a href="/blog/tags/">{tags.length} tags</a>
+      <br />
+      Notes from building things, written down so I do not forget them.
+    </p>
+  </header>
   <PostList posts={posts} />
 </Base>
-
-<style>
-  .blog-head {
-    margin-top: 0;
-  }
-
-  .blog-head h1 {
-    margin: 0;
-  }
-</style>

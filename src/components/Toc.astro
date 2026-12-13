@@ -6,16 +6,23 @@ interface Props {
 }
 
 const { headings } = Astro.props;
+let n = 0;
+const items = headings.map((h) => ({ ...h, label: h.depth === 2 ? String(++n) : '' }));
 ---
 
 <nav class="toc" aria-labelledby="toc-title">
-  <p id="toc-title" class="toc__title">
+  <p id="toc-title" class="eyebrow toc__title">
     On this page
   </p>
   <ol>
-    {headings.map((h) => (
+    {items.map((h) => (
       <li class:list={{ toc__sub: h.depth === 3 }}>
-        <a href={`#${h.slug}`}>{h.text}</a>
+        <a href={`#${h.slug}`}>
+          <span class="toc__num" aria-hidden="true">
+            {h.label}
+          </span>
+          <span>{h.text}</span>
+        </a>
       </li>
     ))}
   </ol>
@@ -23,26 +30,62 @@ const { headings } = Astro.props;
 
 <style>
   .toc {
-    margin: 0 0 var(--space-6);
-    padding: var(--space-4);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    background: var(--color-surface);
     font-size: var(--text-sm);
   }
 
   .toc__title {
-    margin: 0 0 var(--space-2);
-    font-weight: 600;
+    color: var(--color-text);
   }
 
+  /* A thin rail on the left, with a dot per entry. */
   .toc ol {
     margin: 0;
-    padding-left: var(--space-5);
+    padding: 0 0 0 var(--space-4);
+    border-left: 1px solid var(--color-border-strong);
+    list-style: none;
   }
 
-  .toc__sub {
-    margin-left: var(--space-4);
-    list-style: circle;
+  .toc a {
+    position: relative;
+    display: flex;
+    gap: var(--space-3);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-sm);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    text-decoration: none;
+  }
+
+  .toc a::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: calc(-1 * var(--space-4) - 4px);
+    width: 7px;
+    height: 7px;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 50%;
+    background: var(--color-bg);
+    transform: translateY(-50%);
+  }
+
+  .toc a:hover {
+    background: var(--color-accent-tint);
+    color: var(--color-accent-text);
+  }
+
+  .toc a:hover::before {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+  }
+
+  .toc__num {
+    min-width: 1.25rem;
+    color: var(--color-text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .toc__sub a {
+    padding-left: var(--space-6);
   }
 </style>

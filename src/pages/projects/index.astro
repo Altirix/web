@@ -1,12 +1,20 @@
 ---
 import Base from '../../layouts/Base.astro';
-import ProjectGrid from '../../components/ProjectGrid.astro';
+import ProjectList from '../../components/ProjectList.astro';
 import { getProjects } from '../../lib/posts';
 
 const projects = await getProjects();
 ---
 
-<Base title="Projects" description="Things I have built." wide noSearch>
-  <h1>Projects</h1>
-  <ProjectGrid projects={projects} />
+<Base title="Projects" description="Things I have built." noSearch wide>
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">Project shelf</p>
+      <h1>Projects</h1>
+    </div>
+    <p class="page-head__note">
+      Small tools I build, run and use myself. Most are open source and self-hosted.
+    </p>
+  </header>
+  <ProjectList projects={projects} />
 </Base>

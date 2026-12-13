@@ -1,18 +1,21 @@
 ---
+import Icon from './Icon.astro';
 import ThemeToggle from './ThemeToggle.astro';
 import { site } from '../config/site';
 
 const path = Astro.url.pathname;
-const isCurrent = (href: string) => path === href || path.startsWith(href);
+const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+const github = site.links.find((link) => link.label === 'GitHub');
 ---
 
-<header class="site-header">
-  <div class="container container--wide site-header__inner">
+<header class="site-header container container--wide">
+  <div class="site-header__bar">
     <a class="site-header__name" href="/">
+      <span class="site-header__dot" aria-hidden="true"></span>
       {site.name}
     </a>
-    <nav aria-label="Main">
-      <ul class="site-header__nav">
+    <nav class="site-header__nav" aria-label="Main">
+      <ul>
         {site.nav.map((item) => (
           <li>
             <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
@@ -20,66 +23,150 @@ const isCurrent = (href: string) => path === href || path.startsWith(href);
             </a>
           </li>
         ))}
-        <li>
-          <a href="/search/" aria-current={isCurrent('/search/') ? 'page' : undefined}>
-            Search
-          </a>
-        </li>
       </ul>
     </nav>
-    <ThemeToggle />
+    <div class="site-header__tools">
+      <a
+        class="icon-button"
+        href="/search/"
+        aria-label="Search"
+        aria-current={isCurrent('/search/') ? 'page' : undefined}
+      >
+        <Icon name="search" />
+      </a>
+      {github && (
+        <a class="icon-button" href={github.href} aria-label="GitHub" rel="me">
+          <Icon name="github" />
+        </a>
+      )}
+      <ThemeToggle />
+    </div>
   </div>
 </header>
 
 <style>
   .site-header {
+    padding-top: var(--space-4);
     margin-bottom: var(--space-7);
-    border-bottom: 1px solid var(--color-border);
   }
 
-  .site-header__inner {
+  /* A floating pill: 64 high with a 9 px inset, so the 44 px buttons sit concentric
+     (32 - 1 border - 9 padding = 22, the buttons' radius). */
+  .site-header__bar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-2) var(--space-5);
-    min-height: 4rem;
-    padding-block: var(--space-3);
+    gap: var(--space-2) var(--space-4);
+    min-height: 64px;
+    padding: 9px 9px 9px 22px;
+    border: 1px solid var(--color-border);
+    border-radius: 32px;
+    background: var(--color-surface);
+    box-shadow: 0 1px 2px var(--color-shadow);
   }
 
   .site-header__name {
-    margin-right: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
     color: var(--color-text);
-    font-weight: 700;
+    font-family: var(--font-mono);
+    font-size: var(--text-lg);
+    font-weight: 500;
     text-decoration: none;
   }
 
+  .site-header__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--color-accent);
+  }
+
   .site-header__nav {
+    margin-inline: auto;
+  }
+
+  .site-header__nav ul {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-1) var(--space-4);
+    gap: var(--space-1);
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  /* Narrow screens: name and toggle on the first row, the links on a row of their own. */
-  @media (max-width: 40rem) {
-    .site-header__inner > nav {
-      order: 3;
-      width: 100%;
-    }
-  }
-
   .site-header__nav a {
-    color: var(--color-text-muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-height: var(--size-touch);
+    padding: 0 var(--space-4);
+    border-radius: 22px;
+    color: var(--color-text);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
     text-decoration: none;
   }
 
+  /* The active dot keeps its space on every link, so the labels never shift. */
+  .site-header__nav a::after {
+    content: '';
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+  }
+
+  /* Colour and the dot mark the current page; no background, so the bar stays quiet. */
   .site-header__nav a:hover,
   .site-header__nav a[aria-current='page'] {
-    color: var(--color-text);
-    text-decoration: underline;
-    text-decoration-color: var(--color-accent);
-    text-decoration-thickness: 2px;
+    color: var(--color-accent-text);
+  }
+
+  .site-header__nav a[aria-current='page'] {
+    font-weight: 500;
+  }
+
+  .site-header__nav a[aria-current='page']::after {
+    background: currentColor;
+  }
+
+  .site-header__tools {
+    display: flex;
+    gap: var(--space-2);
+  }
+
+  .site-header__tools a[aria-current='page'] {
+    border-color: var(--color-accent);
+    color: var(--color-accent-text);
+  }
+
+  /* Narrow screens: name and tools on the first row, the links on a row of their own. */
+  @media (max-width: 46rem) {
+    .site-header__bar {
+      justify-content: space-between;
+      padding-left: var(--space-4);
+      border-radius: var(--radius-card-lg);
+    }
+
+    .site-header__nav {
+      order: 3;
+      width: 100%;
+      margin: 0;
+    }
+
+    .site-header__nav ul {
+      flex-wrap: nowrap;
+    }
+
+    .site-header__nav li {
+      flex: 1;
+    }
+
+    .site-header__nav a {
+      padding: 0 var(--space-2);
+    }
   }
 </style>

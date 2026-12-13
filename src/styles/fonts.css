@@ -1,0 +1,8 @@
+/* Self-hosted fonts (CSP: font-src 'self'). Upright weights only: no italic files are shipped.
+   Both are OFL-1.1; the licences ship inside the @fontsource packages. */
+@import '@fontsource/maple-mono/400.css';
+@import '@fontsource/maple-mono/500.css';
+@import '@fontsource/maple-mono/700.css';
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
