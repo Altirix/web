@@ -12,7 +12,11 @@
   },
   "freeze": {
     "cv01": "Plain @, & and other symbols instead of the stylised ones.",
+    "cv34": "Italic k without the loop in the middle.",
     "cv35": "Italic l without the looped tail.",
+    "cv36": "Italic x without the curled top and bottom tails.",
+    "cv38": "Italic g in the double-storey style.",
+    "cv61": "Comma and semicolon with a straight tail.",
     "ss06": "Italic letters stay separate instead of joining like handwriting."
   },
   "unicodes": "U+0020-007E,U+00A0-017F,U+0218-021B,U+02C6-02C7,U+02D8-02DD,U+2000-206F,U+20A0-20C0,U+2116,U+2122,U+2190-2195,U+21A9-21AA,U+2212,U+2215,U+2248,U+2260,U+2264-2265,U+FFFD",
