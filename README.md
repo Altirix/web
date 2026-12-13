@@ -5,8 +5,10 @@ with [Pagefind](https://pagefind.app) for search. No third-party scripts, fonts 
 
 The design follows [astro-navfolio](https://github.com/dodolalorc/astro-navfolio) (MIT) and shares
 its palette with the Balance redesign: a floating pill header, numbered lists, and a writing
-heatmap. Fonts are Maple Mono (headings, labels, numbers) and Inter (reading text), both OFL-1.1
-and self-hosted from the `@fontsource` packages. Only upright weights ship: Maple Mono's italic
+heatmap. Fonts are Maple Mono Normal (headings, labels, numbers) and Inter (reading text), both
+OFL-1.1 and self-hosted. Maple Mono Normal is the upstream build with conventional glyph shapes;
+`tools/fonts.sh` subsets it into `src/assets/fonts/`, and Inter comes from its `@fontsource`
+package. Only upright weights ship: Maple Mono's italic
 uses cursive letterforms, so emphasis uses colour instead. Tokens are in `src/styles/tokens.css`.
 
 ## Run it

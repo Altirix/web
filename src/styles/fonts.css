@@ -1,8 +1,28 @@
 /* Self-hosted fonts (CSP: font-src 'self'). Upright weights only: no italic files are shipped.
-   Both are OFL-1.1; the licences ship inside the @fontsource packages. */
-@import '@fontsource/maple-mono/400.css';
-@import '@fontsource/maple-mono/500.css';
-@import '@fontsource/maple-mono/700.css';
+   Maple Mono Normal is built by tools/fonts.sh (licence in src/assets/fonts/). Inter comes from
+   its @fontsource package, which carries its licence. Both are OFL-1.1. */
 @import '@fontsource/inter/400.css';
 @import '@fontsource/inter/500.css';
 @import '@fontsource/inter/600.css';
+
+@font-face {
+  font-family: 'Maple Mono Normal';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('../assets/fonts/maple-mono-normal-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Maple Mono Normal';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url('../assets/fonts/maple-mono-normal-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Maple Mono Normal';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('../assets/fonts/maple-mono-normal-700.woff2') format('woff2');
+}

@@ -33,7 +33,11 @@ export interface OgCard {
 }
 
 const require = createRequire(import.meta.url);
+/** The mono family, as named in src/styles/fonts.css. */
+const MONO = 'Maple Mono Normal';
 const file = (path: string) => readFile(require.resolve(path));
+/** A file in this repo. The build runs from the repo root; the bundled module's own URL moves. */
+const local = (path: string) => readFile(join(process.cwd(), path));
 
 type Font = Parameters<typeof satori>[1]['fonts'][number];
 let ready: Promise<Font[]> | undefined;
@@ -42,17 +46,21 @@ let ready: Promise<Font[]> | undefined;
 function setup(): Promise<Font[]> {
   ready ??= (async () => {
     await initWasm(await file('@resvg/resvg-wasm/index_bg.wasm'));
-    const font = async (name: string, path: string, weight: Font['weight']): Promise<Font> => ({
+    const font = async (
+      name: string,
+      data: Promise<Buffer>,
+      weight: Font['weight'],
+    ): Promise<Font> => ({
       name,
-      data: await file(path),
+      data: await data,
       weight,
       style: 'normal',
     });
     return Promise.all([
-      font('Maple Mono', '@fontsource/maple-mono/files/maple-mono-latin-400-normal.woff', 400),
-      font('Maple Mono', '@fontsource/maple-mono/files/maple-mono-latin-500-normal.woff', 500),
-      font('Inter', '@fontsource/inter/files/inter-latin-400-normal.woff', 400),
-      font('Inter', '@fontsource/inter/files/inter-latin-600-normal.woff', 600),
+      font(MONO, local('src/assets/fonts/maple-mono-normal-400.woff'), 400),
+      font(MONO, local('src/assets/fonts/maple-mono-normal-500.woff'), 500),
+      font('Inter', file('@fontsource/inter/files/inter-latin-400-normal.woff'), 400),
+      font('Inter', file('@fontsource/inter/files/inter-latin-600-normal.woff'), 600),
     ]);
   })();
   return ready;
@@ -108,7 +116,7 @@ export async function renderOg(card: OgCard): Promise<Uint8Array> {
           display: 'flex',
           alignItems: 'center',
           gap: 16,
-          fontFamily: 'Maple Mono',
+          fontFamily: MONO,
           fontWeight: 500,
           fontSize: 30,
         },
@@ -124,7 +132,7 @@ export async function renderOg(card: OgCard): Promise<Uint8Array> {
           border: `2px solid ${C.border}`,
           background: C.surface,
           color: C.muted,
-          fontFamily: 'Maple Mono',
+          fontFamily: MONO,
           fontSize: 24,
         },
         host,
@@ -137,7 +145,7 @@ export async function renderOg(card: OgCard): Promise<Uint8Array> {
         'div',
         {
           color: C.accentText,
-          fontFamily: 'Maple Mono',
+          fontFamily: MONO,
           fontWeight: 500,
           fontSize: 24,
           letterSpacing: 3,
@@ -146,7 +154,7 @@ export async function renderOg(card: OgCard): Promise<Uint8Array> {
       ),
       el(
         'div',
-        { fontFamily: 'Maple Mono', fontSize: titleSize, lineHeight: 1.1, maxWidth: 1040 },
+        { fontFamily: MONO, fontSize: titleSize, lineHeight: 1.1, maxWidth: 1040 },
         card.title,
       ),
       el(
