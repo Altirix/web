@@ -5,11 +5,11 @@ with [Pagefind](https://pagefind.app) for search. No third-party scripts, fonts 
 
 The design follows [astro-navfolio](https://github.com/dodolalorc/astro-navfolio) (MIT) and shares
 its palette with the Balance redesign: a floating pill header, numbered lists, and a writing
-heatmap. Fonts are Maple Mono Normal (headings, labels, numbers) and Inter (reading text), both
-OFL-1.1 and self-hosted. Maple Mono Normal is the upstream build with conventional glyph shapes;
-`tools/fonts.sh` subsets it into `src/assets/fonts/`, and Inter comes from its `@fontsource`
-package. Only upright weights ship: Maple Mono's italic
-uses cursive letterforms, so emphasis uses colour instead. Tokens are in `src/styles/tokens.css`.
+heatmap. Fonts are Maple Mono (headings, labels, numbers) and Inter (reading text), both OFL-1.1
+and self-hosted. `tools/fonts.py` builds Maple Mono from the pinned upstream release in
+`config/fonts.json`, freezing in the glyph variants listed there: a plain `@` and `&`, and an
+italic `l` without the looped tail. Emphasis is the accent colour, and italic in headings. Inter
+comes from its `@fontsource` package. Tokens are in `src/styles/tokens.css`.
 
 ## Run it
 
@@ -39,6 +39,7 @@ pnpm build && pnpm preview
 | `src/styles/tokens.css`         | Colours, type, spacing. Restyle the site here first.                    |
 | `src/styles/base.css`           | Element styles and layout primitives.                                   |
 | `public/theme.js`               | The light and dark toggle.                                              |
+| `config/fonts.json`             | The Maple Mono release, glyph variants and characters to ship.          |
 | `config/project-covers.json`    | Which project covers are pulled from other repos, and from where.       |
 | `tools/sync-covers.mjs`         | Pulls those covers (`pnpm sync:covers`).                                |
 | `src/lib/og.ts`                 | Draws the link-preview images served under `/og/`.                      |

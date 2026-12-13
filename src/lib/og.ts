@@ -34,7 +34,7 @@ export interface OgCard {
 
 const require = createRequire(import.meta.url);
 /** The mono family, as named in src/styles/fonts.css. */
-const MONO = 'Maple Mono Normal';
+const MONO = 'Maple Mono';
 const file = (path: string) => readFile(require.resolve(path));
 /** A file in this repo. The build runs from the repo root; the bundled module's own URL moves. */
 const local = (path: string) => readFile(join(process.cwd(), path));
@@ -57,8 +57,8 @@ function setup(): Promise<Font[]> {
       style: 'normal',
     });
     return Promise.all([
-      font(MONO, local('src/assets/fonts/maple-mono-normal-400.woff'), 400),
-      font(MONO, local('src/assets/fonts/maple-mono-normal-500.woff'), 500),
+      font(MONO, local('src/assets/fonts/maple-mono-400.woff'), 400),
+      font(MONO, local('src/assets/fonts/maple-mono-500.woff'), 500),
       font('Inter', file('@fontsource/inter/files/inter-latin-400-normal.woff'), 400),
       font('Inter', file('@fontsource/inter/files/inter-latin-600-normal.woff'), 600),
     ]);

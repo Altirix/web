@@ -34,10 +34,16 @@ h4 {
   text-wrap: balance;
 }
 
+/* Emphasis is the accent colour. Headings are Maple Mono, whose italic ships, so emphasis there is
+   italic too. Inter ships no italic, so body text stays upright rather than get a faked slant. */
 em,
 i {
   font-style: normal;
   color: var(--color-accent-text);
+}
+
+:is(h1, h2, h3, h4, h5, h6) :is(em, i) {
+  font-style: italic;
 }
 
 h1 {
