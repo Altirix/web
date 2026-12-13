@@ -1,9 +1,13 @@
 import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
 import { site } from './src/config/site';
 
 export default defineConfig({
   site: site.url,
   trailingSlash: 'always',
+  // sitemap-index.xml for search engines; robots.txt (src/pages/robots.txt.ts) points to it.
+  // The 404 and search pages are not content, so they stay out.
+  integrations: [sitemap({ filter: (page) => !/\/(404|search)\/$/.test(page) })],
   build: {
     format: 'directory',
     // The CSP (config/security-headers.caddy) has style-src 'self' with no 'unsafe-inline',

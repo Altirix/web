@@ -11,7 +11,7 @@ featured: true
 order: 1
 ---
 
-<!-- Cover copied from Altirix/balance docs/img/screens/01-group-home.png. Refresh it when the app changes. -->
+<!-- The cover is pulled from the Balance repository by pnpm sync:covers (config/project-covers.json). -->
 
 Balance is a web app for sharing costs with friends, family and flatmates. You make a group, share
 one link, and everyone adds what they paid. Balance shows who owes whom, with the fewest payments.

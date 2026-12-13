@@ -1,0 +1,11 @@
+{
+  "$comment": "Where each project's cover comes from. tools/sync-covers.mjs downloads it into public/ and records the exact commit in project-covers.lock.json. The project's own repository makes the screenshot (Balance: pnpm screenshots).",
+  "covers": [
+    {
+      "project": "balance",
+      "repo": "Altirix/balance",
+      "ref": "main",
+      "path": "docs/img/screens/01-group-home.png"
+    }
+  ]
+}

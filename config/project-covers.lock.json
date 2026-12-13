@@ -1,0 +1,11 @@
+{
+  "balance": {
+    "repo": "Altirix/balance",
+    "ref": "main",
+    "path": "docs/img/screens/01-group-home.png",
+    "commit": "3cfc6c5a9022fdee923d19847ad7fdf6ad74af50",
+    "sha256": "e2b41ae348fd9c6a6e20ee2704235d7cef8ec6cefffc79b02691358703b4d160",
+    "width": 780,
+    "height": 1688
+  }
+}

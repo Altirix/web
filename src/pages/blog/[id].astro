@@ -25,7 +25,7 @@ const showToc = tocHeadings.length >= site.blog.tocMinHeadings;
 const words = (post.body ?? '').trim().split(/\s+/).filter(Boolean).length;
 ---
 
-<Base title={title} description={description} wide>
+<Base title={title} description={description} wide ogImage={`blog/${post.id}`}>
   <div class:list={['article', { 'article--toc': showToc }]}>
     <article class="prose article__body">
       <a class="article__back" href="/blog/">

@@ -37,9 +37,36 @@ pnpm build && pnpm preview
 | `src/styles/tokens.css`         | Colours, type, spacing. Restyle the site here first.                    |
 | `src/styles/base.css`           | Element styles and layout primitives.                                   |
 | `public/theme.js`               | The light and dark toggle.                                              |
+| `config/project-covers.json`    | Which project covers are pulled from other repos, and from where.       |
+| `tools/sync-covers.mjs`         | Pulls those covers (`pnpm sync:covers`).                                |
+| `src/lib/og.ts`                 | Draws the link-preview images served under `/og/`.                      |
 | `config/Caddyfile`              | How Caddy serves the build.                                             |
 | `config/security-headers.caddy` | The CSP and other headers.                                              |
 | `deploy/nix/`                   | The Nix package and NixOS module (to move into nix-packages).           |
+
+## Link previews, sitemap and covers
+
+Every page has an Open Graph image, drawn at build time from the page's title and description
+(`src/pages/og/`, using satori and resvg-wasm, so no native binaries). Project pages put the
+cover beside the text. The build also writes `sitemap-index.xml` and `robots.txt`, both from
+`site.url` in `src/config/site.ts`.
+
+Project covers listed in `config/project-covers.json` come from that project's own repo, which
+generates its screenshots. The build never downloads anything (the Nix build has no network), so
+the covers are committed, and `config/project-covers.lock.json` records the commit each came
+from. To pull them by hand:
+
+```bash
+pnpm sync:covers
+```
+
+`.github/workflows/sync-covers.yml` runs the same thing daily and commits any change. A project
+repo can also trigger it straight after it regenerates its screenshots, with a token that may
+dispatch events to this repo:
+
+```bash
+gh api repos/Altirix/web/dispatches -f event_type=project-covers
+```
 
 ## Content
 

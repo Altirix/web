@@ -22,7 +22,7 @@ const { title, summary, cover, coverAlt, coverWidth, coverHeight, tags, repo, de
 const { Content } = await render(project);
 ---
 
-<Base title={title} description={summary} wide>
+<Base title={title} description={summary} wide ogImage={`projects/${project.id}`}>
   <div class="project">
     <article class="prose project__body">
       <a class="project__back" href="/projects/">
