@@ -6,15 +6,10 @@ import { getProjects } from '../../lib/posts';
 const projects = await getProjects();
 ---
 
-<Base title="Projects" description="Things I have built." noSearch wide ogImage="projects">
+<Base title="Projects" description="Things I have built." noSearch ogImage="projects">
   <header class="page-head">
-    <div>
-      <p class="eyebrow">Project shelf</p>
-      <h1>Projects</h1>
-    </div>
-    <p class="page-head__note">
-      Small tools I build, run and use myself. Most are open source and self-hosted.
-    </p>
+    <h1>Projects</h1>
+    <p>Small tools I build, run and use myself. Most are open source and self-hosted.</p>
   </header>
   <ProjectList projects={projects} />
 </Base>

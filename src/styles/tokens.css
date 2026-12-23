@@ -1,60 +1,44 @@
 /* Design tokens only. No selectors other than :root and [data-theme].
    Each colour is light-dark(light, dark): the theme follows color-scheme, which follows the
    system unless public/theme.js sets data-theme on <html>.
-   The palette matches the Balance redesign (purple-soft), so the site and the app read as one
-   family. Every text colour passes WCAG AA (4.5:1) on --color-bg and --color-surface. */
+   Warm paper with slate blue by day, charcoal with soft apricot by night. Every text colour
+   passes WCAG AA (4.5:1) on --color-bg and --color-code-bg. src/lib/og.ts repeats the light
+   values. */
 :root {
   color-scheme: light dark;
 
-  /* Maple Mono: headings, nav, labels, numbers. Inter: reading text. Upright only: Maple Mono's
-     italic has cursive letterforms, so emphasis uses colour or weight instead. */
-  --font-mono: 'Maple Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
-  /* Code in blog posts: Maple Mono with ligatures (config/fonts.json). */
-  --font-code:
-    'Maple Mono Code', 'Maple Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  /* JetBrains Mono: headings, navigation and code. Inter: reading text. */
+  --font-mono:
+    'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
 
-  --color-bg: light-dark(#fafaf8, #141317);
-  --color-surface: light-dark(#ffffff, #1d1c22);
-  --color-sunken: light-dark(#f5f4f1, #25232a);
-  --color-border: light-dark(#ebe9e4, #2e2c35);
-  --color-border-strong: light-dark(#e3e1db, #36343d);
-  --color-text: light-dark(#26252b, #ecebef);
-  --color-text-muted: light-dark(#66646e, #a9a6b3);
-  --color-accent: light-dark(#7a68a6, #b3a5d9);
-  --color-accent-text: light-dark(#6b5a9e, #c2b6e6);
-  --color-accent-hover: light-dark(#55467f, #d3c9f1);
-  --color-on-accent: light-dark(#ffffff, #17151c);
-  --color-accent-soft: light-dark(#f5f3f9, #221f2b);
-  --color-accent-tint: light-dark(#f0edf6, #2d2838);
-  --color-focus: light-dark(#7a68a6, #b3a5d9);
-  --color-code-bg: light-dark(#f5f4f1, #25232a);
-  --color-shadow: light-dark(rgb(20 18 30 / 0.06), rgb(0 0 0 / 0.35));
-
-  /* Writing heatmap, none to most. */
-  --color-heat-0: light-dark(#f0eee9, #27252d);
-  --color-heat-1: light-dark(#ddd5ee, #342d46);
-  --color-heat-2: light-dark(#b9aadb, #4f4470);
-  --color-heat-3: light-dark(#8f7cc0, #7565a6);
-  --color-heat-4: light-dark(#5d4c91, #d3c9f1);
+  --color-bg: light-dark(#faf8f4, #24272c);
+  --color-border: light-dark(#e2ded6, #454950);
+  --color-border-strong: light-dark(#3f6a80, #454950);
+  --color-text: light-dark(#363431, #dbd9d4);
+  --color-text-muted: light-dark(#6a6863, #a6a8ab);
+  --color-accent: light-dark(#3f6a80, #dbaa84);
+  --color-accent-hover: light-dark(#2b4d5f, #ebc7aa);
+  --color-on-accent: light-dark(#faf8f4, #24272c);
+  --color-code-bg: light-dark(#eeeae1, #1c1f23);
+  --color-mark: light-dark(#e3ded2, #3a3e45);
 
   /* Code highlighting (code.css). */
-  --color-code-comment: light-dark(#66646e, #a9a6b3);
-  --color-code-keyword: light-dark(#6b5a9e, #c2b6e6);
-  --color-code-string: light-dark(#2e7a4d, #6fc795);
-  --color-code-number: light-dark(#b3402c, #f08a73);
-  --color-code-function: light-dark(#1f5a7a, #8fc3de);
+  --color-code-keyword: light-dark(#3f6a80, #a9c1d6);
+  --color-code-string: light-dark(#5a6a35, #b9c9a0);
+  --color-code-number: light-dark(#8f4d38, #dbaa84);
+  --color-code-function: light-dark(#6b5535, #d6c79f);
 
-  --text-xs: 0.75rem;
   --text-sm: 0.875rem;
-  --text-base: 1.0625rem;
-  --text-lg: 1.25rem;
-  --text-xl: 1.625rem;
-  --text-2xl: 2.25rem;
-  --text-display: clamp(2.5rem, 2rem + 3vw, 4rem);
-  --leading-body: 1.7;
+  --text-base: 1.03125rem;
+  --text-md: 1.125rem;
+  --text-lg: 1.4375rem;
+  --text-xl: clamp(1.5625rem, 1.3rem + 1.2vw, 1.9375rem);
+  --text-title: clamp(1.6875rem, 1.3rem + 1.8vw, 2.375rem);
+  --text-display: clamp(1.9375rem, 1.5rem + 2vw, 2.625rem);
+  --leading-body: 1.6;
+  --leading-prose: 1.75;
   --leading-tight: 1.2;
-  --tracking-eyebrow: 0.08em;
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -65,16 +49,10 @@
   --space-7: 3rem;
   --space-8: 4rem;
 
-  /* Radius rule: pills are height / 2; cards 20 or 24; nested shapes are concentric
-     (inner = outer - border - padding). */
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-card: 20px;
-  --radius-card-lg: 24px;
-  --radius-pill: 999px;
+  /* Corners are square, apart from a touch on pictures and form controls. */
+  --radius: 4px;
 
-  --width-content: 44rem;
-  --width-wide: 74rem;
+  --width-page: 48rem;
   --size-touch: 44px;
 }
 

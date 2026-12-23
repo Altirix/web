@@ -5,26 +5,21 @@ import { getTags } from '../../../lib/posts';
 const tags = await getTags();
 ---
 
-<Base title="Tags" description="Blog posts by tag." noSearch wide>
+<Base title="Tags" description="Blog posts by tag." noSearch>
   <header class="page-head">
-    <div>
-      <p class="eyebrow">Browse the blog</p>
-      <h1>Tags</h1>
-    </div>
-    <p class="page-head__note">Every topic I have written about, most used first.</p>
+    <h1>Tags</h1>
+    <p>Everything I have written about, most used first.</p>
   </header>
   {tags.length === 0 ? (
-    <p class="muted">No tags yet.</p>
+    <p class="muted tag-index">No tags yet.</p>
   ) : (
     <ul class="tag-index">
       {tags.map(({ tag, posts }) => (
         <li>
-          <a class="block-link card tag-index__card" href={`/blog/tags/${tag}/`}>
-            <span class="block-link__title tag-index__name">#{tag}</span>
-            <span class="tag-index__count">
-              {posts.length} {posts.length === 1 ? 'post' : 'posts'}
-            </span>
-          </a>
+          <a href={`/blog/tags/${tag}/`}>#{tag}</a>
+          <span class="muted">
+            {posts.length} {posts.length === 1 ? 'post' : 'posts'}
+          </span>
         </li>
       ))}
     </ul>
@@ -33,32 +28,29 @@ const tags = await getTags();
 
 <style>
   .tag-index {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
-    gap: var(--space-3);
-    margin: var(--space-6) 0 0;
+    margin: var(--space-5) 0 0;
     padding: 0;
     list-style: none;
   }
 
-  .tag-index__card {
-    display: grid;
-    gap: var(--space-1);
-    padding: var(--space-4) var(--space-5);
+  .tag-index li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    border-bottom: 1px solid var(--color-border);
   }
 
-  .tag-index__card:hover {
-    border-color: var(--color-accent);
-  }
-
-  .tag-index__name {
+  .tag-index a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 3.25rem;
     font-family: var(--font-mono);
-    font-size: var(--text-lg);
+    font-weight: 500;
+    text-decoration: none;
   }
 
-  .tag-index__count {
-    color: var(--color-text-muted);
-    font-family: var(--font-mono);
-    font-size: var(--text-sm);
+  .tag-index a:hover {
+    text-decoration: underline;
   }
 </style>

@@ -12,19 +12,15 @@ export const OG_HEIGHT = 630;
 
 // The light values of src/styles/tokens.css. A PNG cannot read CSS variables.
 const C = {
-  bg: '#fafaf8',
-  surface: '#ffffff',
-  border: '#ebe9e4',
-  text: '#26252b',
-  muted: '#66646e',
-  accent: '#7a68a6',
-  accentText: '#6b5a9e',
-  accentSoft: '#f5f3f9',
-  heat: ['#f0eee9', '#ddd5ee', '#b9aadb', '#8f7cc0', '#5d4c91'],
+  bg: '#faf8f4',
+  border: '#e2ded6',
+  text: '#363431',
+  muted: '#6a6863',
+  accent: '#3f6a80',
 };
 
 export interface OgCard {
-  /** Small caps label above the title, for example BLOG. */
+  /** A short label above the title, for example Post. */
   eyebrow: string;
   title: string;
   description: string;
@@ -33,11 +29,8 @@ export interface OgCard {
 }
 
 const require = createRequire(import.meta.url);
-/** The mono family, as named in src/styles/fonts.css. */
-const MONO = 'Maple Mono';
+const MONO = 'JetBrains Mono';
 const file = (path: string) => readFile(require.resolve(path));
-/** A file in this repo. The build runs from the repo root; the bundled module's own URL moves. */
-const local = (path: string) => readFile(join(process.cwd(), path));
 
 type Font = Parameters<typeof satori>[1]['fonts'][number];
 let ready: Promise<Font[]> | undefined;
@@ -57,10 +50,17 @@ function setup(): Promise<Font[]> {
       style: 'normal',
     });
     return Promise.all([
-      font(MONO, local('src/assets/fonts/maple-mono-400.woff'), 400),
-      font(MONO, local('src/assets/fonts/maple-mono-500.woff'), 500),
+      font(
+        MONO,
+        file('@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff'),
+        500,
+      ),
+      font(
+        MONO,
+        file('@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff'),
+        700,
+      ),
       font('Inter', file('@fontsource/inter/files/inter-latin-400-normal.woff'), 400),
-      font('Inter', file('@fontsource/inter/files/inter-latin-600-normal.woff'), 600),
     ]);
   })();
   return ready;
@@ -76,22 +76,10 @@ const el = (
   props: { style, children: children.length === 1 ? children[0] : children },
 });
 
-/** A decorative strip of heatmap squares, in the site's purple scale. */
-function strip(): Node {
-  const levels = [0, 1, 0, 2, 1, 3, 0, 2, 4, 1, 0, 3, 2, 0, 1, 4, 2, 0];
-  return el(
-    'div',
-    { display: 'flex', gap: 8 },
-    ...levels.map((l) =>
-      el('div', { width: 22, height: 22, borderRadius: 6, background: C.heat[l] }),
-    ),
-  );
-}
-
 export async function renderOg(card: OgCard): Promise<Uint8Array> {
   const fonts = await setup();
   const host = new URL(site.url).host;
-  const titleSize = card.title.length > 48 ? 56 : card.title.length > 28 ? 68 : 84;
+  const titleSize = card.title.length > 48 ? 52 : card.title.length > 28 ? 64 : 80;
 
   const tree = el(
     'div',
@@ -100,7 +88,7 @@ export async function renderOg(card: OgCard): Promise<Uint8Array> {
       height: OG_HEIGHT,
       display: 'flex',
       flexDirection: 'column',
-      justifyContent: 'space-between',
+      gap: 72,
       padding: 64,
       boxSizing: 'border-box',
       background: C.bg,
@@ -109,34 +97,16 @@ export async function renderOg(card: OgCard): Promise<Uint8Array> {
     },
     el(
       'div',
-      { display: 'flex', alignItems: 'center', justifyContent: 'space-between' },
-      el(
-        'div',
-        {
-          display: 'flex',
-          alignItems: 'center',
-          gap: 16,
-          fontFamily: MONO,
-          fontWeight: 500,
-          fontSize: 30,
-        },
-        el('div', { width: 16, height: 16, borderRadius: 8, background: C.accent }),
-        site.name,
-      ),
-      el(
-        'div',
-        {
-          display: 'flex',
-          padding: '10px 22px',
-          borderRadius: 30,
-          border: `2px solid ${C.border}`,
-          background: C.surface,
-          color: C.muted,
-          fontFamily: MONO,
-          fontSize: 24,
-        },
-        host,
-      ),
+      {
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        paddingBottom: 28,
+        borderBottom: `2px solid ${C.accent}`,
+        fontFamily: MONO,
+      },
+      el('div', { fontWeight: 700, fontSize: 32 }, site.name),
+      el('div', { color: C.muted, fontWeight: 500, fontSize: 24 }, host),
     ),
     el(
       'div',
@@ -144,17 +114,22 @@ export async function renderOg(card: OgCard): Promise<Uint8Array> {
       el(
         'div',
         {
-          color: C.accentText,
+          color: C.accent,
           fontFamily: MONO,
           fontWeight: 500,
-          fontSize: 24,
-          letterSpacing: 3,
+          fontSize: 28,
         },
-        card.eyebrow.toUpperCase(),
+        card.eyebrow,
       ),
       el(
         'div',
-        { fontFamily: MONO, fontSize: titleSize, lineHeight: 1.1, maxWidth: 1040 },
+        {
+          fontFamily: MONO,
+          fontWeight: 700,
+          fontSize: titleSize,
+          lineHeight: 1.15,
+          maxWidth: 1072,
+        },
         card.title,
       ),
       el(
@@ -163,14 +138,13 @@ export async function renderOg(card: OgCard): Promise<Uint8Array> {
         card.description,
       ),
     ),
-    strip(),
   );
 
   if (card.image) {
     // A tall phone screenshot shows its top in a framed window on the right edge.
     const data = await readFile(join(process.cwd(), 'public', card.image.path));
     const frameW = 360;
-    const shotH = Math.round((card.image.height / card.image.width) * (frameW - 24));
+    const shotH = Math.round((card.image.height / card.image.width) * (frameW - 4));
     tree.props.children = [
       ...(tree.props.children as Node[]),
       el(
@@ -178,23 +152,20 @@ export async function renderOg(card: OgCard): Promise<Uint8Array> {
         {
           position: 'absolute',
           right: 64,
-          top: 150,
+          top: 176,
           width: frameW,
-          height: 480,
+          height: 390,
           display: 'flex',
-          padding: 12,
-          borderRadius: 32,
+          borderRadius: 8,
           border: `2px solid ${C.border}`,
-          background: C.accentSoft,
           overflow: 'hidden',
         },
         {
           type: 'img',
           props: {
             src: `data:image/png;base64,${data.toString('base64')}`,
-            width: frameW - 24,
+            width: frameW - 4,
             height: shotH,
-            style: { borderRadius: 20 },
           },
         },
       ),

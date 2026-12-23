@@ -1,53 +1,38 @@
 ---
 import FormattedDate from './FormattedDate.astro';
-import TagList from './TagList.astro';
-import { indexLabel, readingMinutes, type Post } from '../lib/posts';
+import Icon from './Icon.astro';
+import { readingMinutes, type Post } from '../lib/posts';
 
 interface Props {
   posts: Post[];
-  /** compact: one line per post (home). full: number, title, meta and summary (archive). */
-  variant?: 'compact' | 'full';
+  /** The level of each title: 2 straight under the page title, 3 inside a section. */
+  level?: 2 | 3;
 }
 
-const { posts, variant = 'full' } = Astro.props;
+const { posts, level = 2 } = Astro.props;
+const Title = `h${level}` as const;
 ---
 
 {posts.length === 0 ? (
-  <p class="muted">No posts yet.</p>
-) : variant === 'compact' ? (
-  <ol class="posts posts--compact">
+  <p class="muted posts-empty">No posts yet.</p>
+) : (
+  <ul class="posts">
     {posts.map((post) => (
       <li>
-        <a class="block-link posts__row" href={`/blog/${post.id}/`}>
-          <span class="posts__bullet" aria-hidden="true"></span>
-          <span class="block-link__title posts__title">{post.data.title}</span>
-          <span class="posts__date">
-            <FormattedDate date={post.data.pubDate} />
-          </span>
-        </a>
-      </li>
-    ))}
-  </ol>
-) : (
-  <ol class="posts posts--full">
-    {posts.map((post, i) => (
-      <li class="posts__entry">
-        <span class="index-number" aria-hidden="true">
-          {indexLabel(i)}
-        </span>
-        <h2 class="posts__heading">
+        <Title class="posts__title">
           <a href={`/blog/${post.id}/`}>{post.data.title}</a>
-        </h2>
+        </Title>
         <p class="posts__meta">
-          <FormattedDate date={post.data.pubDate} />
-          <span> · {readingMinutes(post.body)} min read</span>
-          {post.data.draft && <span> · draft</span>}
+          <Icon name="calendar" />
+          <span>
+            <FormattedDate date={post.data.pubDate} /> · {readingMinutes(post.body)} min read
+            {post.data.draft && ' · draft'}
+          </span>
         </p>
-        <TagList tags={post.data.tags} link />
         <p class="posts__desc">{post.data.description}</p>
       </li>
     ))}
-  </ol>
+  </ul>
 )}
 
 <style>
@@ -57,86 +42,39 @@ const { posts, variant = 'full' } = Astro.props;
     list-style: none;
   }
 
-  .posts--compact li {
-    border-bottom: 1px solid var(--color-border);
+  .posts li {
+    margin-block: 1.625rem;
   }
 
-  .posts__row {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
-    min-height: 3.5rem;
-    padding: var(--space-2) var(--space-3);
-    margin-inline: calc(-1 * var(--space-3));
-    border-radius: var(--radius-md);
-  }
-
-  .posts__row:hover {
-    background: var(--color-accent-tint);
-  }
-
-  .posts__bullet {
-    flex: none;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--color-accent);
+  .posts-empty {
+    margin-block: var(--space-5);
   }
 
   .posts__title {
-    flex: 1;
-    min-width: 0;
-    font-family: var(--font-mono);
-  }
-
-  .posts__date {
-    color: var(--color-text-muted);
-    font-family: var(--font-mono);
-    font-size: var(--text-sm);
-    white-space: nowrap;
-  }
-
-  .posts--full .posts__entry {
-    display: grid;
-    gap: var(--space-2);
-    padding-block: var(--space-6);
-    border-bottom: 1px solid var(--color-border);
-  }
-
-  .posts__heading {
     margin: 0;
-    font-size: var(--text-xl);
-    font-weight: 400;
+    font-size: var(--text-md);
+    font-weight: 500;
+    line-height: 1.45;
   }
 
-  .posts__heading a {
-    color: var(--color-text);
+  .posts__title a {
     text-decoration: none;
   }
 
-  .posts__heading a:hover {
-    color: var(--color-accent-text);
-  }
-
-  .posts__meta,
-  .posts__desc {
-    margin: 0;
+  .posts__title a:hover {
+    text-decoration: underline;
   }
 
   .posts__meta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin: var(--space-2) 0 0.375rem;
     color: var(--color-text-muted);
-    font-family: var(--font-mono);
     font-size: var(--text-sm);
   }
 
   .posts__desc {
-    max-width: var(--width-content);
-    color: var(--color-text-muted);
-  }
-
-  @media (max-width: 30rem) {
-    .posts__date {
-      display: none;
-    }
+    margin: 0;
   }
 </style>

@@ -17,26 +17,14 @@ export interface SiteConfig {
   lang: string;
   /** One or two sentences at the top of the home page. */
   intro: string;
-  /** The profile card on the home page. */
-  profile: {
-    /** Shown after "Hi, I'm" in the home page heading. */
-    greetingName: string;
-    handle: string;
-    /** One short line under the handle. */
-    role: string;
-    /** A short line under the home page heading. */
-    tagline: string;
-  };
   nav: NavItem[];
-  /** Contact links on the About page and in the footer. */
+  /** Contact links on the home and About pages and in the footer. */
   links: { label: string; href: string }[];
   home: {
     /** How many featured projects the home page shows. */
     featuredProjects: number;
-    /** How many recent posts the home page shows. */
+    /** How many recent posts the home page shows, besides the featured ones. */
     latestPosts: number;
-    /** Weeks of history in the writing heatmap. */
-    heatmapWeeks: number;
   };
   blog: {
     /** Words per minute for the reading time estimate. */
@@ -54,22 +42,15 @@ export const site: SiteConfig = {
   intro:
     'Hi, I build things. This is a placeholder intro: a sentence or two about who you are and what you work on.', // TODO
   nav: [
-    { label: 'Home', href: '/' },
+    { label: 'Posts', href: '/blog/' },
     { label: 'Projects', href: '/projects/' },
-    { label: 'Blog', href: '/blog/' },
+    { label: 'Tags', href: '/blog/tags/' },
     { label: 'About', href: '/about/' },
   ],
-  profile: {
-    greetingName: 'Your Name', // TODO
-    handle: '@altirix',
-    role: 'Builds small, private, self-hosted tools', // TODO
-    tagline: 'Projects, notes and the occasional long post.', // TODO
-  },
   links: [{ label: 'GitHub', href: 'https://github.com/Altirix' }],
   home: {
     featuredProjects: 3,
     latestPosts: 5,
-    heatmapWeeks: 26,
   },
   blog: {
     wordsPerMinute: 220,
