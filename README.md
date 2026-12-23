@@ -3,7 +3,7 @@
 A personal site: projects and a blog. Built with [Astro](https://astro.build) as static files,
 with [Pagefind](https://pagefind.app) for search. No third-party scripts, fonts or analytics.
 
-The design follows [AstroPaper](https://github.com/satnaing/astro-paper) (MIT): one narrow column,
+The design follows [AstroPaper](https://github.com/satnaing/astro-paper) (MIT): a single column,
 plain lists and thin rules, on warm paper by day and charcoal by night. It borrows the look only, not
 the theme's code. Fonts are JetBrains Mono (headings, navigation, code) and Inter (reading text),
 both OFL-1.1 and self-hosted from their `@fontsource` packages. JetBrains Mono joins symbols such as
@@ -38,6 +38,7 @@ pnpm build && pnpm preview
 | `src/styles/tokens.css`         | Colours, type, spacing. Restyle the site here first.                    |
 | `src/styles/base.css`           | Element styles and layout primitives.                                   |
 | `public/theme.js`               | The light and dark toggle.                                              |
+| `public/width.js`               | The page width slider.                                                  |
 | `config/project-covers.json`    | Which project covers are pulled from other repos, and from where.       |
 | `tools/sync-covers.mjs`         | Pulls those covers (`pnpm sync:covers`).                                |
 | `src/lib/og.ts`                 | Draws the link-preview images served under `/og/`.                      |

@@ -52,7 +52,9 @@
   /* Corners are square, apart from a touch on pictures and form controls. */
   --radius: 4px;
 
-  --width-page: 48rem;
+  /* About half the window on a desktop, but never too narrow for code or too wide to read.
+     public/width.js overrides this when the visitor moves the slider. */
+  --width-page: clamp(48rem, 50vw, 72rem);
   --size-touch: 44px;
 }
 

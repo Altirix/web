@@ -1,6 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import ThemeToggle from './ThemeToggle.astro';
+import WidthControl from './WidthControl.astro';
 import { site } from '../config/site';
 
 const path = Astro.url.pathname;
@@ -37,6 +38,7 @@ const current = site.nav
         >
           <Icon name="search" size={21} />
         </a>
+        <WidthControl />
         <ThemeToggle />
       </div>
     </div>
