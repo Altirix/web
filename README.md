@@ -54,9 +54,9 @@ cover beside the text. The build also writes `rss.xml`, `sitemap-index.xml` and 
 `site.url` in `src/config/site.ts`.
 
 Project covers listed in `config/project-covers.json` come from that project's own repo, which
-generates its screenshots. The build never downloads anything (the Nix build has no network), so
-the covers are committed, and `config/project-covers.lock.json` records the commit each came
-from. To pull them by hand:
+generates its screenshots. A WebP is saved as a PNG, which the link previews need. The build never
+downloads anything (the Nix build has no network), so the covers are committed, and
+`config/project-covers.lock.json` records the commit each came from. To pull them by hand:
 
 ```bash
 pnpm sync:covers

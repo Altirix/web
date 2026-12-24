@@ -3,8 +3,8 @@ title: Balance
 summary: Split bills with a link. No accounts, no ads, works offline.
 cover: /projects/balance/cover.png
 coverAlt: Balance on a phone, showing a group's balances and the fewest transfers to settle up.
-coverWidth: 780
-coverHeight: 1688
+coverWidth: 390
+coverHeight: 900
 tags: [typescript, react, pwa, self-hosted]
 repo: https://github.com/Altirix/balance
 draft: true
