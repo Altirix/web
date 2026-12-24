@@ -42,9 +42,9 @@ pnpm build && pnpm preview
 | `config/project-covers.json`    | Which project covers are pulled from other repos, and from where.       |
 | `tools/sync-covers.mjs`         | Pulls those covers (`pnpm sync:covers`).                                |
 | `src/lib/og.ts`                 | Draws the link-preview images served under `/og/`.                      |
+| `.github/workflows/publish.yml` | Builds the site on each push and puts it on the `built` branch.         |
 | `config/Caddyfile`              | How Caddy serves the build.                                             |
 | `config/security-headers.caddy` | The CSP and other headers.                                              |
-| `deploy/nix/`                   | The Nix package and NixOS module (to move into nix-packages).           |
 
 ## Link previews, feed, sitemap and covers
 
@@ -98,10 +98,15 @@ coverHeight: 1688
 tags: [typescript]
 repo: https://github.com/Altirix/balance
 demo: https://balance.example.com
+draft: false
 featured: true
 order: 1
 ---
 ```
+
+`draft: true` keeps a post or a project out of the build. It still shows in `pnpm dev`. For now the
+site is a dummy: Project A, B and C and one article. Balance and the post about writing posts are
+drafts.
 
 Tags are lowercase words joined by hyphens. A post with `featured: true` moves to a Featured section
 at the top of the home page, which only shows when there is one.
@@ -113,3 +118,16 @@ The CSP in `config/security-headers.caddy` has no `'unsafe-inline'`. To keep it 
 - Scripts and stylesheets stay files. `astro.config.ts` turns off Astro's inlining.
 - Code blocks use Prism, which marks tokens with classes. Shiki writes `style` attributes.
 - Put no `style=""` attributes or `<script>` bodies in pages. Use a class, or a file in `public/`.
+
+## Publishing
+
+A push to the default branch is all it takes to change the site:
+
+1. `.github/workflows/publish.yml` builds the site and checks it. A typo in the frontmatter fails here, and the site
+   stays as it was.
+2. `tools/publish.sh` puts the built files on the `built` branch, always as a single commit.
+3. The server checks that branch every minute and switches to the new files.
+
+The server's side is in [Altirix/nix-config](https://github.com/Altirix/nix-config) (`modules/services/blog`). It takes
+`config/` from this repo as its flake.lock pins it, so a change to the Caddyfile or the security headers does need a
+deploy there.

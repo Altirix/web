@@ -12,6 +12,8 @@ on:
 
 permissions:
   contents: write
+  # To start publish.yml.
+  actions: write
 
 concurrency:
   group: sync-covers
@@ -33,6 +35,8 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Commit changes
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if git diff --quiet; then
             echo "Covers are up to date."
@@ -43,3 +47,5 @@ jobs:
           git add public/projects config/project-covers.lock.json src/content/projects
           git commit -m 'Update project covers from their repositories'
           git push
+          # A push with this token starts no workflow, so publish the new covers from here.
+          gh workflow run publish.yml --ref "$GITHUB_REF_NAME"

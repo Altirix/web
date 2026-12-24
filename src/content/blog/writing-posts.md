@@ -3,6 +3,7 @@ title: How posts on this site work
 description: A placeholder post that shows headings, code, tags and the table of contents.
 pubDate: 2026-12-10
 tags: [meta, astro]
+draft: true
 ---
 
 A placeholder post with enough headings to show the table of contents. Replace or delete it.

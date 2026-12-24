@@ -21,9 +21,12 @@ export async function getTags(): Promise<{ tag: string; posts: Post[] }[]> {
     .sort((a, b) => b.posts.length - a.posts.length || a.tag.localeCompare(b.tag));
 }
 
-/** Projects by `order`, then title. */
+/** Published projects by `order`, then title. Drafts are included in `astro dev` only. */
 export async function getProjects(): Promise<Project[]> {
-  const projects = await getCollection('projects');
+  const projects = await getCollection(
+    'projects',
+    (project) => import.meta.env.DEV || !project.data.draft,
+  );
   return projects.sort(
     (a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title),
   );
