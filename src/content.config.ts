@@ -34,6 +34,8 @@ const projects = defineCollection({
     tags: z.array(tag).default([]),
     repo: z.url().optional(),
     demo: z.url().optional(),
+    /** Drafts build in `astro dev` only. */
+    draft: z.boolean().default(false),
     /** Shown on the home page. */
     featured: z.boolean().default(false),
     /** Lower comes first. */

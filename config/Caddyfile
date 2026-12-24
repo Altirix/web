@@ -1,6 +1,6 @@
 # The site: static files from `pnpm build` (dist/).
 # Set SITE_ADDRESS to your domain and WEB_ROOT to the built files. The defaults are for local
-# tests only. The Nix module (deploy/nix/caddy.nix) cuts the body of the site block out of this
+# tests only. The Nix module (altirix-web/caddy.nix in nix-packages) cuts the body of the site block out of this
 # file, so keep the markers it checks for: the address line, the import line and {$WEB_ROOT:...}.
 {$SITE_ADDRESS:localhost} {
 	encode zstd gzip

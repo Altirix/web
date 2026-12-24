@@ -7,6 +7,7 @@ coverWidth: 780
 coverHeight: 1688
 tags: [typescript, react, pwa, self-hosted]
 repo: https://github.com/Altirix/balance
+draft: true
 featured: true
 order: 1
 ---

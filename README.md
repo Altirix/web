@@ -44,7 +44,6 @@ pnpm build && pnpm preview
 | `src/lib/og.ts`                 | Draws the link-preview images served under `/og/`.                      |
 | `config/Caddyfile`              | How Caddy serves the build.                                             |
 | `config/security-headers.caddy` | The CSP and other headers.                                              |
-| `deploy/nix/`                   | The Nix package and NixOS module (to move into nix-packages).           |
 
 ## Link previews, feed, sitemap and covers
 
@@ -98,10 +97,15 @@ coverHeight: 1688
 tags: [typescript]
 repo: https://github.com/Altirix/balance
 demo: https://balance.example.com
+draft: false
 featured: true
 order: 1
 ---
 ```
+
+`draft: true` keeps a post or a project out of the build. It still shows in `pnpm dev`. For now the
+site is a dummy: Project A, B and C and one article. Balance and the post about writing posts are
+drafts.
 
 Tags are lowercase words joined by hyphens. A post with `featured: true` moves to a Featured section
 at the top of the home page, which only shows when there is one.
@@ -113,3 +117,9 @@ The CSP in `config/security-headers.caddy` has no `'unsafe-inline'`. To keep it 
 - Scripts and stylesheets stay files. `astro.config.ts` turns off Astro's inlining.
 - Code blocks use Prism, which marks tokens with classes. Shiki writes `style` attributes.
 - Put no `style=""` attributes or `<script>` bodies in pages. Use a class, or a file in `public/`.
+
+## Deploy
+
+[Altirix/nix-packages](https://github.com/Altirix/nix-packages) builds the site from a pinned commit of
+this repo and has the NixOS module that serves it (`altirix-web/`). It cuts the Caddy site out of
+`config/Caddyfile`. [Altirix/nix-config](https://github.com/Altirix/nix-config) runs it.
