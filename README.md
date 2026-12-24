@@ -3,14 +3,12 @@
 A personal site: projects and a blog. Built with [Astro](https://astro.build) as static files,
 with [Pagefind](https://pagefind.app) for search. No third-party scripts, fonts or analytics.
 
-The design follows [astro-navfolio](https://github.com/dodolalorc/astro-navfolio) (MIT) and shares
-its palette with the Balance redesign: a floating pill header, numbered lists, and a writing
-heatmap. Fonts are Maple Mono (headings, labels, numbers) and Inter (reading text), both OFL-1.1
-and self-hosted. `tools/fonts.py` builds Maple Mono from the pinned upstream release in
-`config/fonts.json`, freezing in the glyph variants listed there: a plain `@` and `&`, and an
-italic `l` without the looped tail. Ligatures are off, except in code in blog posts, which uses a
-second build that keeps them. Emphasis is the accent colour, and italic in headings. Inter
-comes from its `@fontsource` package. Tokens are in `src/styles/tokens.css`.
+The design follows [AstroPaper](https://github.com/satnaing/astro-paper) (MIT): a single column,
+plain lists and thin rules, on warm paper by day and charcoal by night. It borrows the look only, not
+the theme's code. Fonts are JetBrains Mono (headings, navigation, code) and Inter (reading text),
+both OFL-1.1 and self-hosted from their `@fontsource` packages. JetBrains Mono joins symbols such as
+`=>` and `!=` into one glyph; that is on for code in blog posts and off everywhere else. Emphasis is
+the accent colour, since neither font ships an italic. Tokens are in `src/styles/tokens.css`.
 
 ## Run it
 
@@ -40,7 +38,7 @@ pnpm build && pnpm preview
 | `src/styles/tokens.css`         | Colours, type, spacing. Restyle the site here first.                    |
 | `src/styles/base.css`           | Element styles and layout primitives.                                   |
 | `public/theme.js`               | The light and dark toggle.                                              |
-| `config/fonts.json`             | The Maple Mono release, glyph variants and characters to ship.          |
+| `public/width.js`               | The page width slider.                                                  |
 | `config/project-covers.json`    | Which project covers are pulled from other repos, and from where.       |
 | `tools/sync-covers.mjs`         | Pulls those covers (`pnpm sync:covers`).                                |
 | `src/lib/og.ts`                 | Draws the link-preview images served under `/og/`.                      |
@@ -48,11 +46,11 @@ pnpm build && pnpm preview
 | `config/security-headers.caddy` | The CSP and other headers.                                              |
 | `deploy/nix/`                   | The Nix package and NixOS module (to move into nix-packages).           |
 
-## Link previews, sitemap and covers
+## Link previews, feed, sitemap and covers
 
 Every page has an Open Graph image, drawn at build time from the page's title and description
 (`src/pages/og/`, using satori and resvg-wasm, so no native binaries). Project pages put the
-cover beside the text. The build also writes `sitemap-index.xml` and `robots.txt`, both from
+cover beside the text. The build also writes `rss.xml`, `sitemap-index.xml` and `robots.txt`, all from
 `site.url` in `src/config/site.ts`.
 
 Project covers listed in `config/project-covers.json` come from that project's own repo, which
@@ -83,6 +81,7 @@ description: One line for lists and search results.
 pubDate: 2026-12-12
 tags: [astro, nix]
 draft: false
+featured: false
 ---
 ```
 
@@ -104,7 +103,8 @@ order: 1
 ---
 ```
 
-Tags are lowercase words joined by hyphens.
+Tags are lowercase words joined by hyphens. A post with `featured: true` moves to a Featured section
+at the top of the home page, which only shows when there is one.
 
 ## Content Security Policy
 

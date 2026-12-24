@@ -22,108 +22,73 @@ const { title, summary, cover, coverAlt, coverWidth, coverHeight, tags, repo, de
 const { Content } = await render(project);
 ---
 
-<Base title={title} description={summary} wide ogImage={`projects/${project.id}`}>
-  <div class="project">
-    <article class="prose project__body">
-      <a class="project__back" href="/projects/">
-        <Icon name="back" size={16} /> Projects
-      </a>
-      <header class="project__head">
+<Base title={title} description={summary} ogImage={`projects/${project.id}`}>
+  <article class="project prose">
+    <header class="project__head">
+      <div class="project__intro">
         <h1>{title}</h1>
         <p class="project__summary">{summary}</p>
         <TagList tags={tags} />
         {(demo || repo) && (
           <p class="project__links">
             {demo && (
-              <a class="pill-link pill-link--primary" href={demo}>
+              <a class="button button--primary" href={demo}>
                 Try it <Icon name="arrow" size={16} />
               </a>
             )}
             {repo && (
-              <a class="pill-link" href={repo}>
+              <a class="button" href={repo}>
                 <Icon name="github" size={16} /> Source code
               </a>
             )}
           </p>
         )}
-      </header>
-      <Content />
-    </article>
-    <figure class="project__cover">
-      <img src={cover} alt={coverAlt} width={coverWidth} height={coverHeight} />
-    </figure>
-  </div>
+      </div>
+      <img
+        class="project__cover"
+        src={cover}
+        alt={coverAlt}
+        width={coverWidth}
+        height={coverHeight}
+      />
+    </header>
+    <Content />
+  </article>
 </Base>
 
 <style>
-  .project {
-    display: grid;
-    gap: var(--space-7);
-  }
-
-  .project__body {
-    min-width: 0;
-    max-width: var(--width-content);
-  }
-
-  @media (min-width: 60rem) {
-    .project {
-      grid-template-columns: minmax(0, 1fr) 20rem;
-    }
-
-    .project__cover {
-      position: sticky;
-      top: var(--space-5);
-      align-self: start;
-    }
-  }
-
-  .project__back {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-1);
-    margin-bottom: var(--space-4);
-    font-family: var(--font-mono);
-    font-size: var(--text-sm);
-    text-decoration: none;
-  }
-
   .project__head {
-    margin-bottom: var(--space-6);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-5) var(--space-6);
+    align-items: flex-start;
+    padding-block: 2.5rem var(--space-4);
   }
 
-  .project__head h1 {
-    font-size: var(--text-display);
-    font-weight: 400;
+  .project__intro {
+    flex: 1 1 18rem;
   }
 
   .project__summary {
-    color: var(--color-text-muted);
-    font-family: var(--font-mono);
+    margin: var(--space-3) 0;
+    font-size: var(--text-md);
   }
 
   .project__links {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-2);
+    gap: var(--space-3);
     margin: var(--space-5) 0 0;
   }
 
+  /* A phone screenshot is tall: show the top of it. */
   .project__cover {
-    margin: 0;
-    padding: var(--space-2);
+    flex: 0 1 15rem;
+    width: 15rem;
+    aspect-ratio: 3 / 4;
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-card-lg);
-    background: var(--color-accent-soft);
-  }
-
-  /* Concentric with the frame: 24 - 1 - 8 = 15. */
-  .project__cover img {
-    display: block;
-    width: 100%;
-    max-height: 40rem;
+    border-radius: var(--radius);
     object-fit: cover;
     object-position: top;
-    border-radius: 15px;
   }
 </style>

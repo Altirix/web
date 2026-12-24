@@ -16,16 +16,11 @@ const { tag } = Astro.params;
 const { posts } = Astro.props;
 ---
 
-<Base title={`#${tag}`} description={`Posts tagged ${tag}.`} noSearch wide>
+<Base title={`#${tag}`} description={`Posts tagged ${tag}.`} noSearch>
   <header class="page-head">
-    <div>
-      <p class="eyebrow">
-        <a href="/blog/tags/">Tags</a>
-      </p>
-      <h1>#{tag}</h1>
-    </div>
-    <p class="page-head__note">
-      {posts.length} {posts.length === 1 ? 'post' : 'posts'}
+    <h1>#{tag}</h1>
+    <p>
+      {posts.length} {posts.length === 1 ? 'post' : 'posts'} with this tag.
     </p>
   </header>
   <PostList posts={posts} />

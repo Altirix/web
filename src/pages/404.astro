@@ -2,21 +2,11 @@
 import Base from '../layouts/Base.astro';
 ---
 
-<Base title="Not found" noSearch wide>
+<Base title="Not found" noSearch>
   <header class="page-head">
-    <div>
-      <p class="eyebrow">404</p>
-      <h1>Page not found</h1>
-    </div>
+    <h1>Page not found</h1>
+    <p>
+      That page does not exist. Try the <a href="/">home page</a> or <a href="/search/">search</a>.
+    </p>
   </header>
-  <p class="not-found">
-    That page does not exist. Try the <a href="/">home page</a> or <a href="/search/">search</a>.
-  </p>
 </Base>
-
-<style>
-  .not-found {
-    margin-top: var(--space-6);
-    font-size: var(--text-lg);
-  }
-</style>

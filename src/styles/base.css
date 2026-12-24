@@ -28,37 +28,32 @@ h2,
 h3,
 h4 {
   font-family: var(--font-mono);
-  font-weight: 500;
+  font-weight: 600;
   line-height: var(--leading-tight);
-  letter-spacing: -0.01em;
   text-wrap: balance;
 }
 
-/* Emphasis is the accent colour. Headings are Maple Mono, whose italic ships, so emphasis there is
-   italic too. Inter ships no italic, so body text stays upright rather than get a faked slant. */
+/* Neither font ships an italic, so emphasis is the accent colour rather than a faked slant. */
 em,
 i {
   font-style: normal;
-  color: var(--color-accent-text);
-}
-
-:is(h1, h2, h3, h4, h5, h6) :is(em, i) {
-  font-style: italic;
+  color: var(--color-accent);
 }
 
 h1 {
-  font-size: var(--text-2xl);
-  margin: 0 0 var(--space-4);
+  margin: 0;
+  font-size: var(--text-title);
+  font-weight: 700;
 }
 
 h2 {
-  font-size: var(--text-xl);
-  margin: var(--space-7) 0 var(--space-4);
+  margin: var(--space-6) 0 var(--space-3);
+  font-size: var(--text-lg);
 }
 
 h3 {
-  font-size: var(--text-lg);
-  margin: var(--space-6) 0 var(--space-3);
+  margin: var(--space-5) 0 var(--space-2);
+  font-size: var(--text-md);
 }
 
 p,
@@ -68,7 +63,7 @@ ol {
 }
 
 a {
-  color: var(--color-accent-text);
+  color: var(--color-accent);
   text-underline-offset: 0.2em;
 }
 
@@ -77,7 +72,7 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-focus);
+  outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
 
@@ -86,58 +81,55 @@ img {
   height: auto;
 }
 
+/* JetBrains Mono joins symbols such as => and != into one glyph. That is on for code in blog
+   posts only; everywhere else text shows exactly as typed. */
 code,
 pre {
   font-family: var(--font-mono);
   font-size: 0.9em;
+  font-variant-ligatures: none;
 }
 
-/* Blog posts set code with ligatures, including the ligature sets in config/fonts.json, which
-   have to be switched on here. Everywhere else code shows exactly as typed. */
-.article__body :is(code, pre) {
-  font-family: var(--font-code);
-  font-feature-settings: 'ss09', 'ss10', 'ss11';
+.article :is(code, pre) {
+  font-variant-ligatures: normal;
 }
 
 :not(pre) > code {
   padding: 0.1em 0.35em;
-  border-radius: var(--radius-sm);
   background: var(--color-code-bg);
 }
 
 pre {
-  padding: var(--space-4);
+  margin: var(--space-5) 0;
+  padding: 1.125rem 1.25rem;
   overflow-x: auto;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
   background: var(--color-code-bg);
-  line-height: 1.5;
+  font-size: 0.90625rem;
+  line-height: 1.7;
+}
+
+pre code {
+  font-size: inherit;
 }
 
 blockquote {
   margin: 0 0 var(--space-4);
-  padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: var(--color-accent-soft);
+  padding-left: var(--space-4);
+  border-left: 2px solid var(--color-accent);
   color: var(--color-text-muted);
 }
 
 hr {
-  margin: var(--space-7) 0;
+  margin: var(--space-6) 0;
   border: 0;
   border-top: 1px solid var(--color-border);
 }
 
 .container {
   width: 100%;
-  max-width: var(--width-content);
+  max-width: var(--width-page);
   margin-inline: auto;
-  padding-inline: var(--space-5);
-}
-
-.container--wide {
-  max-width: var(--width-wide);
+  padding-inline: 1.25rem;
 }
 
 .muted {
@@ -157,8 +149,8 @@ hr {
   position: absolute;
   top: var(--space-2);
   left: var(--space-2);
+  z-index: 1;
   padding: var(--space-2) var(--space-4);
-  border-radius: var(--radius-md);
   background: var(--color-accent);
   color: var(--color-on-accent);
   transform: translateY(-200%);
@@ -168,151 +160,67 @@ hr {
   transform: none;
 }
 
-.section-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-4);
-  margin: var(--space-7) 0 var(--space-3);
-}
-
-.section-head h2 {
-  margin: 0;
-  font-size: var(--text-lg);
-}
-
-.section-head a {
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
-}
-
-/* Small caps-style label above a heading. */
-.eyebrow {
-  margin: 0 0 var(--space-3);
-  color: var(--color-accent-text);
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
-  font-weight: 500;
-  letter-spacing: var(--tracking-eyebrow);
-  text-transform: uppercase;
-}
-
-.mono {
-  font-family: var(--font-mono);
-}
-
-/* Page heading block: eyebrow, big title, optional note on the right. */
+/* Page heading: the title, then one line on what the page holds. */
 .page-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  justify-content: space-between;
-  gap: var(--space-4) var(--space-7);
-  padding-bottom: var(--space-6);
-  border-bottom: 1px solid var(--color-border);
+  padding-top: var(--space-6);
 }
 
 .page-head h1 {
-  margin: 0;
-  font-size: var(--text-display);
-  font-weight: 400;
+  font-size: var(--text-xl);
+  font-weight: 600;
 }
 
-.page-head__note {
-  max-width: 22rem;
-  margin: 0;
-  color: var(--color-text-muted);
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
+.page-head p {
+  margin: var(--space-2) 0 0;
 }
 
-.card {
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-card);
-  background: var(--color-surface);
-}
-
-/* A whole block that is one link. */
-.block-link {
-  display: block;
-  color: inherit;
-  text-decoration: none;
-}
-
-.block-link:hover .block-link__title {
-  color: var(--color-accent-text);
-}
-
-/* Round 44 px icon button inside a pill (radius = height / 2). */
+/* A 44 px target around a bare icon. */
 .icon-button {
-  display: inline-flex;
+  display: inline-grid;
   flex: none;
-  align-items: center;
-  justify-content: center;
+  place-items: center;
   width: var(--size-touch);
   height: var(--size-touch);
   padding: 0;
-  border: 1px solid var(--color-border);
-  border-radius: 22px;
-  background: var(--color-sunken);
-  color: var(--color-text);
+  border: 0;
+  background: none;
+  color: inherit;
   cursor: pointer;
 }
 
-.icon-button:hover {
-  border-color: var(--color-border-strong);
-  color: var(--color-accent-text);
+.icon-button:hover,
+.icon-button[aria-current='page'] {
+  color: var(--color-accent);
 }
 
-.pill-link {
+.button {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
   min-height: var(--size-touch);
   padding: 0 var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: 22px;
-  background: var(--color-surface);
-  color: var(--color-text);
+  border: 1px solid var(--color-accent);
   font-weight: 500;
   text-decoration: none;
 }
 
-.pill-link:hover {
-  border-color: var(--color-border-strong);
-  color: var(--color-accent-text);
-}
-
-.pill-link--primary {
-  border-color: var(--color-accent);
+.button--primary {
   background: var(--color-accent);
   color: var(--color-on-accent);
 }
 
-.pill-link--primary:hover {
+.button--primary:hover {
   background: var(--color-accent-hover);
   color: var(--color-on-accent);
 }
 
-/* Two numbers: 01, 02. */
-.index-number {
-  color: var(--color-text-muted);
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
-  font-variant-numeric: tabular-nums;
-}
-
 /* Rendered Markdown (posts, project pages, About). */
-.prose :is(h2, h3) {
-  scroll-margin-top: var(--space-6);
+.prose {
+  line-height: var(--leading-prose);
 }
 
 .prose :is(h2, h3) {
-  font-weight: 500;
-}
-
-.prose img {
-  border-radius: var(--radius-md);
+  scroll-margin-top: var(--space-5);
 }
 
 .prose table {
@@ -322,7 +230,8 @@ hr {
 }
 
 .prose :is(th, td) {
-  padding: var(--space-2) var(--space-3);
+  padding: var(--space-2) var(--space-3) var(--space-2) 0;
   border-bottom: 1px solid var(--color-border);
   text-align: left;
+  vertical-align: top;
 }

@@ -15,6 +15,8 @@ const blog = defineCollection({
     tags: z.array(tag).default([]),
     /** Drafts build in `astro dev` only. */
     draft: z.boolean().default(false),
+    /** Listed first on the home page, under Featured. */
+    featured: z.boolean().default(false),
   }),
 });
 

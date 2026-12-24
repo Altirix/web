@@ -12,12 +12,12 @@ export const getStaticPaths = (async () => {
     },
     {
       slug: 'blog',
-      card: { eyebrow: 'Notebook', title: 'Blog', description: 'Notes from building things.' },
+      card: { eyebrow: 'Blog', title: 'Posts', description: 'All the articles I have posted.' },
     },
     {
       slug: 'projects',
       card: {
-        eyebrow: 'Project shelf',
+        eyebrow: 'Things I have built',
         title: 'Projects',
         description: 'Small tools I build, run and use myself.',
       },
@@ -26,7 +26,7 @@ export const getStaticPaths = (async () => {
   for (const post of await getPosts()) {
     pages.push({
       slug: `blog/${post.id}`,
-      card: { eyebrow: 'Blog', title: post.data.title, description: post.data.description },
+      card: { eyebrow: 'Post', title: post.data.title, description: post.data.description },
     });
   }
   for (const project of await getProjects()) {

@@ -12,7 +12,7 @@ const { title, description, contact = false } = Astro.props.frontmatter;
 
 <Base title={title} description={description}>
   <article class="prose">
-    <header class="page-head prose-head">
+    <header class="page-head">
       <h1>{title}</h1>
     </header>
     <slot />
@@ -22,7 +22,7 @@ const { title, description, contact = false } = Astro.props.frontmatter;
         <ul class="contact">
           {site.links.map((link) => (
             <li>
-              <a class="pill-link" href={link.href} rel="me">
+              <a class="button" href={link.href} rel="me">
                 {link.label}
               </a>
             </li>
@@ -34,8 +34,8 @@ const { title, description, contact = false } = Astro.props.frontmatter;
 </Base>
 
 <style>
-  .prose-head {
-    margin-bottom: var(--space-6);
+  .page-head {
+    margin-bottom: var(--space-5);
   }
 
   .contact {

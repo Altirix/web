@@ -9,18 +9,11 @@ interface Props {
   description?: string;
   /** Leave the page out of the search index (Pagefind). */
   noSearch?: boolean;
-  wide?: boolean;
   /** Link preview image under /og/, without the extension; see src/pages/og. */
   ogImage?: string;
 }
 
-const {
-  title,
-  description = site.description,
-  noSearch = false,
-  wide = false,
-  ogImage = 'site',
-} = Astro.props;
+const { title, description = site.description, noSearch = false, ogImage = 'site' } = Astro.props;
 const pageTitle = title ? `${title} · ${site.name}` : site.name;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const image = new URL(`/og/${ogImage}.png`, Astro.site);
@@ -45,15 +38,17 @@ const image = new URL(`/og/${ogImage}.png`, Astro.site);
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={title ?? site.name} />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <script is:inline src="/theme.js"></script>
+    <script is:inline src="/width.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">
       Skip to content
     </a>
     <Header />
-    <main id="main" class:list={['container', { 'container--wide': wide }]}>
+    <main id="main" class="container">
       {noSearch ? (
         <slot />
       ) : (

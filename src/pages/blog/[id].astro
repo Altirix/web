@@ -22,99 +22,53 @@ const { title, description, pubDate, updatedDate, tags } = post.data;
 const { Content, headings } = await render(post);
 const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
 const showToc = tocHeadings.length >= site.blog.tocMinHeadings;
-const words = (post.body ?? '').trim().split(/\s+/).filter(Boolean).length;
 ---
 
-<Base title={title} description={description} wide ogImage={`blog/${post.id}`}>
-  <div class:list={['article', { 'article--toc': showToc }]}>
-    <article class="prose article__body">
-      <a class="article__back" href="/blog/">
-        <Icon name="back" size={16} /> Blog
-      </a>
-      <header class="article__head">
-        <h1>{title}</h1>
-        <p class="article__meta">
+<Base title={title} description={description} ogImage={`blog/${post.id}`}>
+  <article class="article prose">
+    <header class="article__head">
+      <h1>{title}</h1>
+      <p class="article__meta">
+        <Icon name="calendar" />
+        <span>
           <FormattedDate date={pubDate} />
           {updatedDate && (
             <span>
-              {' '}
-              · updated <FormattedDate date={updatedDate} />
+              {' · updated '}
+              <FormattedDate date={updatedDate} />
             </span>
           )}
-          <span> · {words.toLocaleString(site.lang)} words</span>
-          <span> · {readingMinutes(post.body)} min read</span>
-        </p>
+          {` · ${readingMinutes(post.body)} min read`}
+        </span>
+      </p>
+    </header>
+    {showToc && <Toc headings={tocHeadings} />}
+    <Content />
+    {tags.length > 0 && (
+      <footer class="article__foot">
         <TagList tags={tags} link />
-      </header>
-      <Content />
-    </article>
-    {showToc && (
-      <aside class="article__toc">
-        <Toc headings={tocHeadings} />
-      </aside>
+      </footer>
     )}
-  </div>
+  </article>
 </Base>
 
 <style>
-  .article {
-    display: grid;
-    gap: var(--space-7);
-  }
-
-  .article__body {
-    min-width: 0;
-    max-width: var(--width-content);
-  }
-
-  @media (min-width: 60rem) {
-    .article--toc {
-      grid-template-columns: minmax(0, 1fr) 16rem;
-    }
-
-    .article__toc {
-      position: sticky;
-      top: var(--space-5);
-      align-self: start;
-      max-height: calc(100vh - 2 * var(--space-5));
-      overflow-y: auto;
-    }
-  }
-
-  /* On narrow screens the contents come before the text. */
-  @media (max-width: 59.99rem) {
-    .article__toc {
-      order: -1;
-      padding: var(--space-4);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-card);
-      background: var(--color-surface);
-    }
-  }
-
-  .article__back {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-1);
-    margin-bottom: var(--space-4);
-    font-family: var(--font-mono);
-    font-size: var(--text-sm);
-    text-decoration: none;
-  }
-
   .article__head {
-    margin-bottom: var(--space-6);
-  }
-
-  .article__head h1 {
-    font-size: var(--text-display);
-    font-weight: 400;
+    padding-top: 2.5rem;
   }
 
   .article__meta {
-    margin-bottom: var(--space-2);
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin: var(--space-3) 0 var(--space-4);
     color: var(--color-text-muted);
-    font-family: var(--font-mono);
-    font-size: var(--text-sm);
+    font-size: 0.9375rem;
+  }
+
+  .article__foot {
+    margin-top: var(--space-6);
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--color-border);
   }
 </style>
