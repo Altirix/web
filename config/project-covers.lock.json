@@ -2,10 +2,10 @@
   "balance": {
     "repo": "Altirix/balance",
     "ref": "main",
-    "path": "docs/img/screens/01-group-home.png",
-    "commit": "76a21c8c3dbc434ecfd5bade12b698191b8dbd15",
-    "sha256": "4bbfa8f1d1fc4e474db8ad17dcb2bddc0c185a480981748f6020ab5acca9a97b",
-    "width": 780,
-    "height": 1688
+    "path": "docs/design/app/light/mobile/balances.webp",
+    "commit": "4868bce74f20576da42fc3c284b85aeff99cd46f",
+    "sha256": "f6196f226f5eac2124b99f539b9b4e68f5e7d6906aa72652dced61b61cd1770d",
+    "width": 390,
+    "height": 900
   }
 }
